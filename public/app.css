@@ -1385,3 +1385,4 @@ p.explore-title { display: flex; align-items: center; gap: 10px; margin-bottom: 
 .fk { display: inline-block; min-width: 26px; padding: 1px 8px; border-radius: 999px; font: 600 12.5px/1.5 var(--mono); text-align: center; }
 .fk-a { background: rgba(232, 146, 46, .28); color: #8A4E10; }
 .fk-b { background: rgba(64, 108, 168, .22); color: #2B4A72; }
+.prose td code, .prose th code { white-space: nowrap; overflow-wrap: normal; }

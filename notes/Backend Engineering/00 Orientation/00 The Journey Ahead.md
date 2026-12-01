@@ -1,10 +1,10 @@
 ---
-summary: The map before the journey. What this course builds, the nine stops from JavaScript to system design, and how every part of a real backend fits together.
+summary: The map before the journey. What a backend is, why we start with Node.js but aim much further, and how every part of this course — from JavaScript to system design — fits into one picture.
 ---
 
 # The Journey Ahead
 
-Before we write a single server, let’s unfold the map. This first lecture doesn’t teach a technique. It shows you the whole territory: where we start, where we’re heading, and why each stop is on the way. Think of it as the opening pages of a field guide, the bit you’ll come back to whenever you wonder how today’s lesson fits the bigger picture.
+This course teaches you to build the part of software that nobody sees and everybody depends on: the backend. It begins with Node.js, a way of running JavaScript on a server, and steadily widens into the whole discipline of backend engineering — data, security, architecture, deployment and scale. Before any of that, this chapter draws the map: what we are going to build, why each part exists, and how the parts fit together.
 
 <figure class="sketch">
 <svg viewBox="0 0 460 262" role="img" aria-label="Before the first step, we unfold the map: where we start, where we’re going, and why each stop is on the way.">
@@ -20,16 +20,43 @@ Before we write a single server, let’s unfold the map. This first lecture does
 <figcaption>Before the first step, we unfold the map: where we start, where we’re going, and why each stop is on the way.</figcaption>
 </figure>
 
-::: tiles By the end of this chapter you can
-- **See** the whole course as one journey
-- **Name** every part of a real backend
-- **Explain** why we learn the mechanism before the framework
-- **Know** how to study it so it sticks
-:::
+## Behind a single tap
 
-## Node.js is the door, not the house
+Open a shopping app and log in. You type an email address and a password, tap a button, and a moment later your account appears. It feels like a single action. It isn’t.
 
-At first glance this is a Node.js course, and Node.js really is at its heart. But the instructor draws a line worth remembering from day one: **learning a technology is not the same as learning to build software with it.**
+Your password doesn’t live inside the button, or even inside your phone. When you tap, the app packs your email and password into a message and sends it across the internet to another computer. That computer runs a program which reads the message, looks up the account that matches your email, checks the password, and — if everything is right — creates some proof that you are now logged in. It sends that answer back. Only then does your screen change.
+
+Several separate pieces cooperated in that moment:
+
+- **the app** you were touching, running on your phone;
+- **the network**, which carried the message there and back;
+- **a computer** somewhere else, waiting for messages like yours;
+- **the software** on that computer, which decided what to do;
+- **a database**, where your account was stored;
+- **the rules** that decided whether you were allowed in.
+
+That hidden machinery is what this course is about.
+
+## What backend engineering is
+
+Software that people use is usually split into two halves. The **frontend** is the part you see and touch: the screens, buttons and forms in your browser or on your phone. The **backend** is everything that runs out of sight, on other computers, to make those screens work: it receives messages, makes decisions, stores and fetches information, enforces the rules, and talks to other systems.
+
+The two halves meet through a simple pattern you will see everywhere in this course. The device you use is the **client**: it asks. The computer that answers is the **server**. Every exchange has the same shape:
+
+1. the client sends a **request** — “log me in”, “show me my orders”;
+2. the server receives it and works out what it means;
+3. the server may consult a **database** or other services;
+4. the server sends back a **response**;
+5. the client shows you the result.
+
+> [!DEFINITION] Backend
+> The software that runs on servers to receive requests, apply an application’s rules, manage its data and send back responses.
+
+A backend, then, is not a folder of code files. It is a *system*: a set of cooperating parts that receives information, makes decisions, keeps data safe and communicates with the world. Learning to build one means learning how each part works and, just as importantly, how the parts work together.
+
+## The tool and the craft
+
+On the surface this is a Node.js course, and Node.js really is the technology we use from start to finish. But there is an important difference between learning a technology and learning to build software with it.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 490 252" role="img" aria-label="Knowing how to swing a hammer isn’t the same as knowing how to build a house.">
@@ -45,31 +72,21 @@ At first glance this is a Node.js course, and Node.js really is at its heart. Bu
 <figcaption>Knowing how to swing a hammer isn’t the same as knowing how to build a house.</figcaption>
 </figure>
 
-::: pair
-- **Learning the hammer**
+Someone can teach you how to use a hammer: how to hold it, strike a nail, pull one out, choose between different hammers. That knowledge is real and useful. It still doesn’t tell you how to build a house. A house needs foundations, a frame, plumbing, wiring, doors, windows, the right materials, attention to safety — and an understanding of how all of those depend on one another.
 
-  How to hold it, strike a nail, pull one out, and choose between different hammers.
-- **Building the house**
+Software has the same two layers, and this course teaches both:
 
-  Foundations, the frame, plumbing, wiring, doors and windows, materials, safety, and how every part works with every other.
-:::
+- **Learning Node.js** means understanding the tool itself: how it runs your code, its built-in modules, the filesystem, events, its HTTP capabilities, and its execution model.
+- **Learning software engineering** means learning to build with it: designing applications, managing data, structuring code, securing systems, testing, deploying, scaling, and maintaining software as it grows.
 
-Software has the same two layers:
+The first layer gives us tools. The second teaches us to construct something meaningful with them. As the course goes on, the balance shifts steadily from the first towards the second.
 
-::: tiles Two layers of learning
-- **Layer 1** Node.js itself: the runtime, its modules, files, events, HTTP, and how it runs your code. *The tools.*
-- **Layer 2** Software engineering: designing, storing data, structuring code, securing, testing, deploying, scaling, maintaining. *Building with them.*
-:::
+> [!REMEMBER] The central idea
+> Node.js is the starting point. The real subject is learning to build software systems.
 
-::: idea
-Node.js is where we start. The real subject is how to build software systems.
-:::
+## The map of the course
 
-A real backend is rarely just a few functions that take a request and send back a response. It talks to other systems, stores information reliably, knows who you are, decides what you may do, keeps its code organised, copes with errors, holds up when demand grows, and eventually runs somewhere other than your laptop. This course adds those pieces one at a time.
-
-## The map of the journey
-
-Here is the whole course on one page. Tap a pin to see what happens at each stop, and use the link on each card to jump to that part of this chapter.
+Here is the whole course drawn as one journey. Each stop is a group of related topics, and each depends on the ones before it. Tap a pin to see what it contains; the link on each card jumps to the part of this chapter that introduces it.
 
 <figure class="sketch explore is-tall" data-hint="Tap a numbered pin, or a stop above, to see what happens there.">
 <svg viewBox="0 0 420 1100">
@@ -83,28 +100,25 @@ Here is the whole course on one page. Tap a pin to see what happens at each stop
 <rect class="hit" x="39" y="922" width="132" height="148" rx="8" data-hot="systems"/><rect class="hit" x="249" y="810" width="132" height="148" rx="8" data-hot="infra"/><rect class="hit" x="39" y="698" width="132" height="148" rx="8" data-hot="projects"/><rect class="hit" x="249" y="586" width="132" height="148" rx="8" data-hot="security"/><rect class="hit" x="39" y="474" width="132" height="148" rx="8" data-hot="data"/><rect class="hit" x="249" y="362" width="132" height="148" rx="8" data-hot="apps"/><rect class="hit" x="39" y="250" width="132" height="148" rx="8" data-hot="web"/><rect class="hit" x="249" y="138" width="132" height="148" rx="8" data-hot="runtime"/><rect class="hit" x="39" y="26" width="132" height="148" rx="8" data-hot="lang"/><g class="pin" data-hot="lang" transform="translate(155 70)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">1</text></g><g class="pin" data-hot="runtime" transform="translate(261 182)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">2</text></g><g class="pin" data-hot="web" transform="translate(155 294)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">3</text></g><g class="pin" data-hot="apps" transform="translate(261 406)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">4</text></g><g class="pin" data-hot="data" transform="translate(155 518)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">5</text></g><g class="pin" data-hot="security" transform="translate(261 630)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">6</text></g><g class="pin" data-hot="projects" transform="translate(155 742)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">7</text></g><g class="pin" data-hot="infra" transform="translate(261 854)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">8</text></g><g class="pin" data-hot="systems" transform="translate(155 966)"><circle class="pin-ring" r="11"/><circle class="pin-dot" r="11"/><text class="pin-num" y="4.2" text-anchor="middle">9</text></g>
 </svg>
 <div class="explore-dock">
-<div class="explore-card" data-card="lang" data-chip="1 Language"><p class="explore-title"><span class="explore-num">1</span>Stop 1 · Language</p><p>JavaScript itself: the basics, primitive values and higher-order functions. A bonus section you can skip if you’re already comfortable.</p><p><a href="#stop-1-javascript-the-ground-floor">Read about this stop</a></p></div>
-<div class="explore-card" data-card="runtime" data-chip="2 Runtime"><p class="explore-title"><span class="explore-num">2</span>Stop 2 · Runtime</p><p>What Node.js is and why it’s used, Node versus the browser, modules, the filesystem, events, buffers, and the engine room: the event loop and the thread pool.</p><p><a href="#stop-2-node-js-lets-javascript-out">Read about this stop</a></p></div>
-<div class="explore-card" data-card="web" data-chip="3 Web"><p class="explore-title"><span class="explore-num">3</span>Stop 3 · Web</p><p>HTTP, servers, requests and responses, routing and testing endpoints, all built by hand with Node’s own <code>http</code> module.</p><p><a href="#stop-3-speaking-http-by-hand">Read about this stop</a></p></div>
-<div class="explore-card" data-card="apps" data-chip="4 Applications"><p class="explore-title"><span class="explore-num">4</span>Stop 4 · Applications</p><p>Express, REST API design, middleware, modules, MVC and refactoring, learned through a bookstore project.</p><p><a href="#stop-4-express-and-the-bookstore">Read about this stop</a></p></div>
-<div class="explore-card" data-card="data" data-chip="5 Data"><p class="explore-title"><span class="explore-num">5</span>Stop 5 · Data</p><p>SQL and PostgreSQL with the Drizzle ORM, indexes and foreign keys; then MongoDB, CRUD and the aggregation pipeline.</p><p><a href="#stop-5-relational-databases">Read about this stop</a></p></div>
-<div class="explore-card" data-card="security" data-chip="6 Security"><p class="explore-title"><span class="explore-num">6</span>Stop 6 · Security</p><p>Authentication and authorization, session-based and JWT-based login, and role-based access control.</p><p><a href="#stop-6-who-are-you-and-what-may-you-do">Read about this stop</a></p></div>
-<div class="explore-card" data-card="projects" data-chip="7 Projects"><p class="explore-title"><span class="explore-num">7</span>Stop 7 · Projects</p><p>A URL shortener, then a large Basecamp-style project-management app where everything comes together.</p><p><a href="#stop-7-the-url-shortener">Read about this stop</a></p></div>
-<div class="explore-card" data-card="infra" data-chip="8 Infrastructure"><p class="explore-title"><span class="explore-num">8</span>Stop 8 · Infrastructure</p><p>Docker from the ground up: networking, volumes, builds, Compose and debugging, then deploying to AWS with ECR and ECS.</p><p><a href="#stop-8-docker-and-the-cloud">Read about this stop</a></p></div>
-<div class="explore-card" data-card="systems" data-chip="9 Systems"><p class="explore-title"><span class="explore-num">9</span>Stop 9 · Systems</p><p>System design: architecture, vertical and horizontal scaling, and patterns drawn from real jobs and startups.</p><p><a href="#stop-9-system-design">Read about this stop</a></p></div>
-<div class="explore-card" data-card="git" data-chip="Git"><p class="explore-title">Along the way · Git</p><p>A bonus section on version control, plus new material the instructor keeps adding over time.</p><p><a href="#bonus-git">Read about Git</a></p></div>
+<div class="explore-card" data-card="lang" data-chip="1 Language"><p class="explore-title"><span class="explore-num">1</span>Stop 1 · Language</p><p>JavaScript itself: values, primitive types, functions and higher-order functions. The foundation the rest is written in.</p><p><a href="#javascript-the-language-underneath">Go to this part</a></p></div>
+<div class="explore-card" data-card="runtime" data-chip="2 Runtime"><p class="explore-title"><span class="explore-num">2</span>Stop 2 · Runtime</p><p>Node.js: what it is, why it suits servers, how it differs from the browser, packages, the filesystem, events, buffers, and its architecture: the event loop and the thread pool.</p><p><a href="#node-js-javascript-outside-the-browser">Go to this part</a></p></div>
+<div class="explore-card" data-card="web" data-chip="3 Web"><p class="explore-title"><span class="explore-num">3</span>Stop 3 · Web</p><p>HTTP, servers, requests and responses, routing and endpoint testing, built by hand with Node’s own <code>http</code> module.</p><p><a href="#web-servers-from-first-principles">Go to this part</a></p></div>
+<div class="explore-card" data-card="apps" data-chip="4 Applications"><p class="explore-title"><span class="explore-num">4</span>Stop 4 · Applications</p><p>Express, REST API design, middleware, modules, MVC and refactoring, through a bookstore project.</p><p><a href="#express-and-the-bookstore">Go to this part</a></p></div>
+<div class="explore-card" data-card="data" data-chip="5 Data"><p class="explore-title"><span class="explore-num">5</span>Stop 5 · Data</p><p>SQL, PostgreSQL, Docker-hosted databases, the Drizzle ORM, foreign keys and indexes; then MongoDB, CRUD and aggregation.</p><p><a href="#storing-data-relational-databases">Go to this part</a></p></div>
+<div class="explore-card" data-card="security" data-chip="6 Security"><p class="explore-title"><span class="explore-num">6</span>Stop 6 · Security</p><p>Authentication and authorization: sessions, JWTs and role-based access control.</p><p><a href="#authentication-and-authorization">Go to this part</a></p></div>
+<div class="explore-card" data-card="projects" data-chip="7 Projects"><p class="explore-title"><span class="explore-num">7</span>Stop 7 · Projects</p><p>A URL shortener, then a large project-management application where every idea is combined.</p><p><a href="#project-the-url-shortener">Go to this part</a></p></div>
+<div class="explore-card" data-card="infra" data-chip="8 Infrastructure"><p class="explore-title"><span class="explore-num">8</span>Stop 8 · Infrastructure</p><p>Docker: images, containers, networking, volumes, builds, Compose and debugging; then deployment to AWS with ECR and ECS.</p><p><a href="#docker-and-deployment">Go to this part</a></p></div>
+<div class="explore-card" data-card="systems" data-chip="9 Systems"><p class="explore-title"><span class="explore-num">9</span>Stop 9 · Systems</p><p>System design: architecture, patterns, and vertical and horizontal scaling.</p><p><a href="#system-design">Go to this part</a></p></div>
+<div class="explore-card" data-card="git" data-chip="Git"><p class="explore-title">Alongside · Git</p><p>Version control: keeping the history of your code so it can be understood, shared and recovered.</p><p><a href="#git">Go to Git</a></p></div>
 </div>
 <figcaption>The whole course as one journey. Each stop builds on the ones before it.</figcaption>
 </figure>
 
-Notice the shape of the road. Language, then runtime, then the web, then whole applications, then data, then security, then big projects that tie it all together, then infrastructure, and finally systems thinking. **Each stop leans on the one before it**, which is why the order matters.
+The order is deliberate. A server is written in a language, so we learn the language first. It runs inside Node.js, so we learn how Node.js works. It talks over HTTP, so we learn HTTP by hand before letting a framework hide it. Real applications need data and security, so those come next. Then two projects pull everything together, Docker and the cloud show where applications actually live, and system design asks how all of it behaves at scale. Git runs alongside the whole journey.
 
-> [!INSTRUCTOR] The map is still being drawn
-> The instructor keeps adding material, especially to the system design section. Treat the far end of the map as territory that will grow.
+## The anatomy of a backend
 
-## What a backend really is
-
-“Backend” is easier to picture with something familiar, so let’s use a bookshop. You walk in and ask for a book. Simple for you. Behind the counter, a surprising number of rooms and people get involved.
+A modern backend is never one isolated program. It is a collection of cooperating components, and it helps to give each of them a picture before we study them properly. Think of an online bookshop as a real bookshop, cut open so we can see inside.
 
 <figure class="sketch explore is-wide" data-hint="Tap a numbered pin to look inside each part of the shop.">
 <svg viewBox="0 0 460 440">
@@ -128,7 +142,16 @@ Notice the shape of the road. Language, then runtime, then the web, then whole a
 <figcaption>A backend is a whole building, not one person behind a counter.</figcaption>
 </figure>
 
-Now watch a single request make the whole trip, from your click to your results:
+Each room has a counterpart in software:
+
+- **The customer** is the client: a browser, a mobile app, or even another program.
+- **The shopkeeper at the counter** is the **backend server**. Every request arrives there, and the server coordinates whatever is needed to answer it. This is where Node.js runs.
+- **The back office** is the **application logic**: the routes, controllers, services and validation that encode this particular business’s rules.
+- **The members-only door** is **security**: checking who you are (authentication) and what you are allowed to do (authorization).
+- **The stockroom** is the **database**, where books, customers and orders are kept safely, whatever happens to the lights upstairs. This course uses PostgreSQL and MongoDB.
+- **The building itself** — its foundations, power and address — is the **infrastructure**: Docker, deployment and cloud services.
+
+Now follow one request through the building. You search for “treasure”:
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 484" role="img" aria-label="Step-through diagram: You type “treasure” and press search. Your browser sends a request. The Node.js server receives it and works out what’s being asked. Security checks come first: is this person allowed to do this? The application logic decides what’s needed: books matching “treasure”. The database is asked, and finds the matching books. The server packs the answer into a response, and your screen fills with results.">
@@ -171,12 +194,11 @@ Now watch a single request make the whole trip, from your click to your results:
 <figcaption>One request, from the first click to the results on your screen.</figcaption>
 </figure>
 
-> [!NOTE]
-> This is the simplified picture. In a real system the rooms also talk to each other, and one request can pass through several separate services. Making every room in this building understandable is what the course is for.
+This is a simplified picture. In a real application the rooms also talk to each other, and a single request may pass through several separate services before an answer comes back. Making every one of these rooms understandable is the purpose of the course.
 
-## Stop 1 · JavaScript, the ground floor
+## JavaScript, the language underneath
 
-The course opens with a bonus section on JavaScript: the basics, primitive values and higher-order functions. That isn’t a detour. Node.js is a place where JavaScript *runs*, so shaky JavaScript makes for a very confusing Node.js.
+Before we can build a backend, we need a way to give a computer instructions. A computer is completely literal: it does nothing we don’t spell out. A **programming language** is the bridge between what we mean and what a machine can execute, and the language used throughout this course is **JavaScript**.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 272" role="img" aria-label="Every floor of this course stands on JavaScript. A shaky foundation makes for wobbly floors.">
@@ -192,36 +214,63 @@ The course opens with a bonus section on JavaScript: the basics, primitive value
 <figcaption>Every floor of this course stands on JavaScript. A shaky foundation makes for wobbly floors.</figcaption>
 </figure>
 
-> [!INSTRUCTOR] Skip it if you’re solid
-> If you’re comfortable with these topics, the instructor says you can skip this section. It’s there for anyone who wants to refresh or strengthen their JavaScript.
+JavaScript is best known as the language of web pages, but it isn’t confined to the browser, and Node.js — the next stop — exists precisely to run it elsewhere. Because everything later is written in JavaScript, the course opens with a section on its fundamentals: the basics, primitive values and higher-order functions. If you are already comfortable with these, you can move through that section quickly; if not, it is worth taking slowly, because every later topic leans on it.
 
-### Writing it isn’t the same as understanding it
+### Values and their types
 
-You can type this without really knowing what’s going on:
+Every program works with information. A bookshop needs a book’s title, its price, whether it is available and how many copies are left. Each of these pieces of information is a **value**:
+
+```js
+"Treasure Island"   // text
+350                 // a number
+true                // a yes-or-no condition
+```
+
+Values come in different kinds, called **types**, and the type decides what you can do with a value. You can add one number to another. You can join one piece of text to another. You can use a true-or-false value to decide what happens next. To a person, `"25"` and `25` look almost identical; to JavaScript, the first is text made of the characters 2 and 5, and the second is a quantity you can do arithmetic with.
+
+### Primitive types
+
+JavaScript’s most basic values are its **primitive types**, the building blocks from which everything larger is made:
+
+| Type | What it represents | Example |
+|---|---|---|
+| `number` | Numeric quantities: prices, counts, scores | `3.14` |
+| `string` | Text: names, messages, addresses | `"Hello"` |
+| `boolean` | One of two states: `true` or `false` | `true` |
+| `undefined` | A value that hasn’t been assigned yet | `undefined` |
+| `null` | A deliberate “no value here” | `null` |
+| `bigint` | Whole numbers too large for `number` | `123n` |
+| `symbol` | A unique identifier, for advanced code | `Symbol()` |
+
+The distinction between `undefined` (nothing has been put here yet) and `null` (we have deliberately put “nothing” here) looks tiny. In a large program, knowing exactly what a value means becomes surprisingly important.
+
+### Functions
+
+Programs repeat the same work constantly. A shop might calculate the price of a cart many times a minute. Rather than write the same instructions everywhere, we group them, give the group a name, and reuse it. That named group is a **function**:
+
+```js
+function calculateTotal(price, quantity) {
+  return price * quantity;
+}
+
+calculateTotal(350, 3); // 1050
+```
+
+The function receives two pieces of information, `price` and `quantity`, multiplies them, and **returns** the result. Write the logic once; use it whenever you need it.
+
+This matters far beyond arithmetic. A backend is full of functions, each with one responsibility: create a user, check a password, fetch the products, validate an order, send an email. Dividing a large program into small named pieces is what makes it possible to understand, test, change and debug.
+
+### Higher-order functions
+
+In JavaScript, a function is itself a value. You can store one in a variable, pass one into another function, and return one from a function. A function that takes another function as an argument, or returns one, is called a **higher-order function**.
+
+The familiar example is `map`, which builds a new array by running a function you give it on every item:
 
 ```js
 const numbers = [1, 2, 3];
 
-numbers.map(number => number * 2);
+numbers.map(number => number * 2); // [2, 4, 6]
 ```
-
-To truly understand it, you need answers to questions like these:
-
-::: tiles
-- **Functions** what a function actually is
-- **Passing** handing a function to another function
-- **Returning** a function that gives back a function
-- **Values** how values are represented
-- **Running** what happens when a function executes
-- **Waiting** how JavaScript handles work that finishes later
-:::
-
-These matter twice as much in Node.js, which is built around functions, callbacks and work that completes later, *asynchronously*.
-
-### Higher-order functions
-
-> [!DEFINITION] Higher-order function
-> A function that **takes another function as an argument**, or **returns a function**. Either one is enough.
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 252" role="img" aria-label="Step-through diagram: map is a machine with an empty slot. On its own, it doesn’t know what to do with your items. You hand it a small recipe: the function n =&gt; n  2. The machine runs your recipe on each item in turn, and 1 comes out as 2… …until you have a brand-new array: [2, 4, 6]. The original is untouched.">
@@ -257,22 +306,29 @@ These matter twice as much in Node.js, which is built around functions, callback
 <figcaption>A higher-order function is a machine that takes another function as one of its parts.</figcaption>
 </figure>
 
-> [!PREDICT]- In `numbers.map(number => number * 2)`, which one is the higher-order function?
-> `map`. It's the machine that takes another function in. `number => number * 2` is the recipe you hand it; on its own it's an ordinary function.
+Knowing the syntax is not the same as understanding what happens. To understand that line you need to know what a function is, what it means to pass one as an argument, how values are represented, what happens when a function runs — and, later, how JavaScript deals with work that finishes at some later moment.
 
-You’ll meet this one idea again and again in the course, wearing different hats:
+The idea underneath is this: sometimes we don’t want to perform an action *now*. We want to hand some other piece of software the instructions, so it can carry them out at the right moment. That single idea reappears all through the course:
 
-::: tiles The same idea, everywhere
-- **map, filter, reduce** take a function to apply to each item
-- **Event listeners** take a function to run when something happens
-- **Callbacks** take a function to run when work finishes
-- **Middleware** a chain of functions a request passes through
-- **Route handlers** a function for each address on your server
-:::
+- `map`, `filter` and `reduce` take a function to apply to each item;
+- **event listeners** take a function to run when something happens;
+- **callbacks** take a function to run when slow work finishes;
+- **middleware** is a chain of functions that a request passes through;
+- **route handlers** are functions that answer requests to particular addresses.
 
-## Stop 2 · Node.js lets JavaScript out
+> [!PREDICT]- In `numbers.map(number => number * 2)`, which part is the higher-order function?
+> `map`. It is the function that receives another function. `number => number * 2` is an ordinary function — the instructions handed to `map`.
 
-For most of its life, JavaScript lived inside web browsers: making pages interactive, reacting to clicks, talking to servers. **Node.js lets JavaScript run outside the browser**, as an ordinary program on any computer.
+## Node.js: JavaScript outside the browser
+
+For most of its history, JavaScript lived inside web browsers, making pages interactive: responding to clicks, changing what’s on screen, talking to servers. Inside a browser, a program is deliberately kept in a box. It cannot read your files or open arbitrary network connections, because a web page from a stranger shouldn’t be able to do those things.
+
+A backend needs exactly those abilities. It must listen for network connections, read and write files, talk to databases and use the operating system. **Node.js** makes that possible.
+
+> [!DEFINITION] Node.js
+> A **runtime environment** that runs JavaScript outside the browser, and gives it access to the computer’s files, network and operating system.
+
+A runtime environment is everything a program needs around it in order to run. Node.js takes a JavaScript engine (V8, the same one inside Google Chrome) and wraps it with the facilities a server needs.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 460 252" role="img" aria-label="Node.js opens the cage. JavaScript can now reach files, servers, databases and the command line.">
@@ -288,27 +344,24 @@ For most of its life, JavaScript lived inside web browsers: making pages interac
 <figcaption>Node.js opens the cage. JavaScript can now reach files, servers, databases and the command line.</figcaption>
 </figure>
 
-::: tiles What that unlocks
-- **Servers** answer requests from anywhere
-- **Files** read and write them
-- **Databases** store and fetch data
-- **APIs** let other software talk to yours
-- **Data** process it in bulk
-- **Networks** communicate across them
-- **Tools** build command-line programs
-:::
+With Node.js, JavaScript can build servers, read and write files, communicate with databases, expose APIs, process data, handle network communication, and run as command-line tools. This course explains Node.js from its basic foundations all the way down to its internal architecture.
 
-### The right question to ask
+### Why Node.js for servers?
 
-The course doesn’t just tell you Node.js is popular. It asks you to reason about it.
+It would be easy to accept “Node.js is popular for backends” and move on. The better habit is to ask a more precise question.
 
-::: idea
-Not “Is Node.js good?” but “For what kind of problem is Node.js a suitable tool, and why?”
-:::
+> [!REMEMBER] The question to ask of any tool
+> Not “Is it good?” but “What kind of problem is it suited to, and why?”
 
-That habit, asking what a tool is good for and what it isn’t, is one you’ll use for every technology in this course.
+Node.js turns out to be particularly well suited to servers that spend most of their time *waiting* — for networks, databases and files — rather than calculating, for reasons the architecture section below makes clear. It is less suited to work that keeps the processor busy for long stretches. Understanding where a tool fits, and where it doesn’t, is the kind of reasoning this course is trying to build.
 
-### Same language, different stage
+### Node.js and the browser
+
+JavaScript can run in different environments, and it helps to keep three things apart:
+
+- **JavaScript** is the language.
+- **Node.js** is an environment in which that language runs, outside the browser.
+- **A backend application** is something we build with that language, in that environment.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 460 246" role="img" aria-label="Same actor, different stage. The language is JavaScript either way; what changes is what it can reach.">
@@ -325,21 +378,22 @@ That habit, asking what a tool is good for and what it isn’t, is one you’ll 
 </figure>
 
 ::: tabs
-- **In the browser**
+- **The browser**
 
-  Built for interacting with web pages. Has **browser APIs**, like the DOM for changing what’s on the page. Runs inside the browser’s security sandbox. Mostly deals with pages and the people using them.
-- **In Node.js**
+  Designed for interacting with web pages. Provides **browser APIs**, such as the DOM for changing what a page shows. Runs inside the browser’s security sandbox. Mostly deals with pages and the person using them.
+- **Node.js**
 
-  Built for running JavaScript outside browsers. Has **Node.js APIs**, like the filesystem and HTTP servers. Runs as a normal program, with the operating system’s permissions. Mostly deals with files, servers, databases and networks.
+  Designed for running JavaScript outside browsers. Provides **Node.js APIs**, such as the filesystem and HTTP servers. Runs as an ordinary program, within the operating system’s permissions. Mostly deals with files, servers, databases and networks.
 :::
 
-> [!REMEMBER]
-> JavaScript is the **language**. Node.js is an **environment** it runs in. Keep those apart and a lot of later confusion simply never happens.
+The language is largely the same in both; the surrounding environment is very different. A browser has `document`, a handle on the current web page, which doesn’t exist in Node.js. Node.js has `fs`, for working with files, which doesn’t exist in browsers. Keeping “language” and “environment” separate in your head prevents a great deal of confusion later, when we meet modules, APIs and behaviour that only exists in one place.
 
-> [!TECHNICAL]
-> You can see the difference for yourself: `document`, the browser’s handle on the web page, doesn’t exist in Node.js, and Node’s `fs` module for files doesn’t exist in browsers. Same language, different toolbox.
+> [!WARNING] A common confusion
+> Node.js is not a programming language. Your code is JavaScript; Node.js is the place it runs.
 
-### Borrowing good parts: third-party modules
+### Third-party modules
+
+Very few applications are written entirely from scratch. Developers publish reusable packages that solve common problems, and other developers install them into their own projects.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 246" role="img" aria-label="Why make every part yourself? Most apps are assembled from good parts other people share.">
@@ -355,20 +409,11 @@ That habit, asking what a tool is good for and what it isn’t, is one you’ll 
 <figcaption>Why make every part yourself? Most apps are assembled from good parts other people share.</figcaption>
 </figure>
 
-Node.js apps are rarely written entirely from scratch. Developers publish packages that solve common problems, and you install them into your project:
+Packages exist for routing requests, accessing databases, validating data, authentication, logging, testing, processing files and security, among many others. The skill being taught isn’t just how to install one. It is how software is **assembled from smaller, reusable parts** — and, eventually, how to judge which parts deserve a place in your project.
 
-::: tiles Packages exist for
-- **Routing** deciding which code handles which request
-- **Database access** talking to your data
-- **Validation** checking incoming data
-- **Authentication** knowing who’s who
-- **Logging** recording what happened
-- **Testing** proving things work
-:::
+### The filesystem
 
-The skill isn’t typing an install command. It’s learning to **assemble software from smaller, reusable parts**, and to judge which parts deserve a place in your project.
-
-### The filing cabinet: the filesystem
+The **filesystem** is the part of the operating system that organises information into files and folders (also called directories). Node.js can work with it directly: read files, create them, write and modify them, delete them, and look inside directories.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 246" role="img" aria-label="The filesystem is the computer’s filing cabinet, and Node.js can open every drawer.">
@@ -384,11 +429,13 @@ The skill isn’t typing an install command. It’s learning to **assemble softw
 <figcaption>The filesystem is the computer’s filing cabinet, and Node.js can open every drawer.</figcaption>
 </figure>
 
-The filesystem is the part of the operating system that organises files and folders. Node.js can work with it directly: read files, create them, write and change them, delete them, and look inside folders. On a server that means uploaded files, configuration files, logs and documents.
+Servers do this all the time: reading configuration, handling uploaded files, writing logs, storing documents. Files and databases serve different purposes, though. A file is good for configuration, logs and certain kinds of data; a database is built to organise, search, update and protect structured data at scale. A backend usually needs both.
 
-## Stop 2, deeper · Inside Node.js
+## Inside Node.js: the event loop and the thread pool
 
-The instructor singles this out as one of the course’s real foundations: Node’s internal architecture, the **event loop**, the **thread pool**, and what happens behind the scenes.
+Running code is one thing. Running a server that must handle thousands of requests is another. Much of a server’s work involves waiting: for a database to reply, a file to be read, another service to answer over the network. If the program sat idle during every wait, it would waste nearly all its time.
+
+Node.js is built around a different model, and understanding it is one of the real foundations of this course. The course examines Node’s internal architecture — the **event loop**, the **thread pool**, and what happens behind the scenes. Here is the first sketch of the layers involved:
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 470" role="img" aria-label="Step-through diagram: It all starts with your code: plain JavaScript you write. A JavaScript engine reads and runs it. Node uses V8, the same engine inside Google Chrome. The Node.js runtime wraps the engine and adds powers the language alone doesn’t have: files, networking, timers. The event loop keeps things moving, running each callback when its moment comes. And a small thread pool of helpers quietly does certain slow jobs off to the side.">
@@ -417,9 +464,11 @@ The instructor singles this out as one of the course’s real foundations: Node�
 <figcaption>The layers of Node.js, from your code down to the helpers. A first sketch; the architecture lectures fill in the detail.</figcaption>
 </figure>
 
-### A myth to drop early
+### A misleading sentence
 
-You’ll often hear “Node.js is single-threaded”, followed by the tempting conclusion: *so it can only do one thing at a time.* That conclusion is wrong, and the kitchen below shows why.
+You will often hear that “Node.js is single-threaded”. From that, it is tempting to conclude that Node.js can only do one thing at a time. That conclusion is wrong.
+
+A **thread** is a single sequence of instructions being carried out by the processor. Your JavaScript does run on one main thread. But the slow work it starts — waiting on the network, reading a file — is not done by that thread. It is handed to the operating system, or to a small group of helper threads, while the main thread carries on with other work.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 470 286" role="img" aria-label="The chef never stands waiting by an oven. Slow jobs go to helpers; when one is done, a ticket goes on the rail and the chef picks it up next.">
@@ -435,38 +484,32 @@ You’ll often hear “Node.js is single-threaded”, followed by the tempting c
 <figcaption>The chef never stands waiting by an oven. Slow jobs go to helpers; when one is done, a ticket goes on the rail and the chef picks it up next.</figcaption>
 </figure>
 
-Your JavaScript does run on one main thread: one chef. But slow work, like waiting for a network reply or reading a file, is handed off to the operating system and to helper threads. The chef carries on with other orders. When the slow work finishes, its **callback** goes in the queue, and the chef deals with it next.
-
-> [!WARNING]
-> “Single-threaded” describes where *your JavaScript* runs. It doesn’t mean Node.js handles one request at a time. Serving many requests at once is exactly what it’s good at.
+The kitchen is a useful picture: one chef cooks, and never stands waiting by an oven. Slow jobs go to the ovens and helpers; when one is ready, a ticket goes up on the rail, and the chef takes it next. Like all analogies, it simplifies. What actually happens is described below.
 
 ### The event loop
 
-The event loop is the mechanism that lets Node.js juggle many things without you managing threads by hand. It sits at the centre of how Node handles:
+The **event loop** is the mechanism at the heart of Node.js. It repeatedly checks for work that is ready — a timer that has fired, data that has arrived, a file read that has finished — and runs the JavaScript function (the **callback**) that was registered to handle it, one at a time, on the main thread.
 
-::: tiles
-- **Network requests** many at once
-- **Timers** run this later
-- **Callbacks** run when work finishes
-- **Input and output** files, sockets, streams
-:::
-
-Later in the course we’ll pin down exactly what it is, why it exists, what it does, and, just as important, **what it doesn’t do**.
+This lets a single Node.js process keep many operations in progress at once without you creating and managing threads by hand. It is central to how Node handles network requests, timers, callbacks, input and output, and many simultaneous requests. Later in the course we study it properly: what it is, why it exists, what it does — and, just as important, what it does not do.
 
 ### The thread pool
 
-Node.js is more than a JavaScript engine working alone. Some operations, like many file-system tasks, are handed to a small pool of worker threads. How those helpers relate to your single JavaScript thread is part of understanding how Node really behaves.
+Not all slow work is handled the same way. Network operations are mostly handled directly by the operating system. Some other operations — many filesystem tasks, for example, along with some cryptography and compression — are passed to a **thread pool**: a small, fixed group of worker threads provided by **libuv**, the library underneath Node.js (four threads by default). They do that work away from the main thread, so your JavaScript isn’t blocked while it happens.
 
-> [!TECHNICAL]
-> The thread pool comes from **libuv**, the library underneath Node.js, and has four threads by default. Network traffic usually doesn’t use it at all: the operating system handles that directly. Don’t worry if this means nothing yet; the architecture lectures cover it properly.
+So Node.js is not simply one instruction after another, with everything frozen whenever something takes time. It is a cooperation between your JavaScript, the event loop, the operating system and the thread pool. The full picture is more nuanced, and needs its own lectures and diagrams.
 
-## Events, buffers and real-time
+> [!WARNING] Single-threaded does not mean one request at a time
+> “Single-threaded” describes where your JavaScript runs. Serving many requests at once is precisely what Node.js is built to do well.
 
-Next come two subjects where Node.js really shines: **events** and **buffers**. Neither is a random extra; they’re how Node deals with things happening and with raw data arriving.
+## Events, real-time communication and buffers
 
-### Events: something happened!
+Two parts of Node.js show particularly clearly where it is powerful: **events** and **buffers**. Neither is a miscellaneous extra. Events are how Node deals with things *happening*; buffers are how it deals with raw data *arriving*.
 
-An event is a record that something happened. A user registered. A payment went through. A file finished uploading. A connection opened. A message arrived. A task completed.
+### Events and event emitters
+
+An **event** is a record that something has happened: a user registered, a payment succeeded, a file finished uploading, a connection opened, a message arrived, a task finished.
+
+Suppose several parts of an application care when a user registers: one sends a welcome email, one updates records, one counts sign-ups. If the registration code had to call each of them directly, it would need to know every one of them, and every new feature would mean editing it. An event-based design avoids this. One part **announces** that something happened; any number of other parts **react**, without the announcer knowing who they are.
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 460 300" role="img" aria-label="Step-through diagram: Listeners sign up for the news they care about, with on(&quot;userRegistered&quot;). Something happens, and the crier announces it: emit(&quot;userRegistered&quot;). Every listener reacts in its own way: one sends a welcome email, one updates the records, one counts sign-ups. The crier never needs to know who they are.">
@@ -496,32 +539,22 @@ An event is a record that something happened. A user registered. A payment went 
 <figcaption>An event emitter is a town crier: one announcement, any number of people reacting.</figcaption>
 </figure>
 
-In Node.js, the town crier is called an **event emitter**. The code is short:
+Node.js provides this through **event emitters**. Conceptually, an emitter lets you register listeners for a named event, emit that event, and have every listener for it run:
 
 ```js
 // A conceptual example
 eventEmitter.on("userRegistered", () => {
-    console.log("A new user has registered");
+  console.log("A new user has registered");
 });
 
 eventEmitter.emit("userRegistered");
 ```
 
-::: anatomy
-- `eventEmitter.on("userRegistered", …)` **Listen.** “When this happens, run my function.”
-- `eventEmitter.emit("userRegistered")` **Announce.** “It happened!” Every listener for that event now runs.
-:::
+`on` registers a listener: “when this happens, run this function”. `emit` announces that it has happened. The syntax is the easy part. What matters is the separation between the code that announces an occurrence and the code that reacts to it, which keeps parts of a system independent of one another.
 
-::: idea
-The syntax is easy. What matters is the split between **the part that announces** and **the parts that react**.
-:::
+### Real-time communication
 
-> [!TIP]
-> That split keeps a system loosely connected. The code that registers users doesn’t need to know that emails, records and statistics even exist; it simply announces, and whoever cares, listens.
-
-### When the conversation stays open
-
-Most web traffic works like post. Chat doesn’t.
+Most web traffic follows a strict rhythm: the client sends a request, the server processes it, the server sends a response, and the exchange is over. A chat application needs something different.
 
 <div class="sketch-row">
 <figure class="sketch">
@@ -552,7 +585,7 @@ Most web traffic works like post. Chat doesn’t.
 </figure>
 </div>
 
-In an ordinary exchange the client asks, the server answers, and that’s the end of it. But when you send a chat message, someone else needs to receive it **right now**, without asking first. That needs ongoing, two-way communication: the world of **real-time systems**, and the course shows how Node’s events form the heart of it.
+When you send a chat message, another person must receive it immediately, without having asked for it. Communication has to continue in both directions, over a connection that stays open. Systems like this are called **real-time systems**, and Node’s event model is the foundation for understanding how the core of a chat application works:
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 280" role="img" aria-label="Step-through diagram: User A types “Hello!” and sends it down their open connection. The server receives it as a message event and decides who should get it. It pushes the message straight on to User B, who never had to ask for it.">
@@ -578,12 +611,13 @@ In an ordinary exchange the client asks, the server answers, and that’s the en
 <figcaption>A real-time chat in three beats. Real systems add more machinery, but the idea is this.</figcaption>
 </figure>
 
-### Buffers: data as raw bytes
+This is a conceptual sketch rather than a complete chat architecture; real ones add networking technologies, message handling, storage and more. But the core is exactly this: messages arrive as events, and the server reacts by pushing them to whoever should receive them.
 
-> [!INSTRUCTOR] Don’t skim this one
-> The instructor points out that buffers are a topic many courses skip over. This one doesn’t.
+### Buffers
 
-Computers don’t always deal in tidy text. Images, audio, video, network packets and files are all, underneath, **sequences of bytes**. A buffer is how Node.js holds those bytes in memory.
+Not all data is tidy text. Images, audio, video, files, network packets and encoded data are all, underneath, sequences of **bytes** — the small numbers (0 to 255) that computers actually store and transmit. When data arrives at a server over the network, it doesn’t arrive as a neat JavaScript string. It arrives as bytes.
+
+A **buffer** is Node’s way of holding a sequence of raw bytes in memory, so a program can work with data that isn’t simply text.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 236" role="img" aria-label="A buffer is a tray of raw bytes. Read these five as text and they spell Hello.">
@@ -600,41 +634,25 @@ Computers don’t always deal in tidy text. Images, audio, video, network packet
 </figure>
 
 ```js
-Buffer.from("Hello")
+Buffer.from("Hello");
 // <Buffer 48 65 6c 6c 6f>
 ```
 
-When data arrives over a network it comes as bytes, not as a neat JavaScript string. Buffers bridge the gap between **the data we think about** and **the data computers actually move around**.
+Buffers are a topic many courses pass over quickly, but they bridge an important gap: between the data we think about (“an image”, “the word Hello”) and the way computers actually represent and move it. Uploads, files and network communication all depend on them.
 
-## Stop 3 · Speaking HTTP by hand
+## Web servers from first principles
 
-Before any framework, the course builds web servers with Node’s own built-in `http` module. On purpose. Start with a framework on day one and you learn to make things work without knowing **why** they work.
+Now the pieces start to combine. Before using any framework, the course builds web servers with Node’s own built-in `http` module. This is a deliberate choice: starting with a framework teaches you to make things work without knowing what is happening underneath. Doing the work by hand first means that, when a framework later takes it over, you know exactly what it is doing for you.
 
-### What a web server is
+### What a server is
 
-A web server is a program that waits for requests over a network, works out what each one is asking for, does it, and sends back a response. The one asking, the **client**, could be:
+The word **server** is used for the computer that provides a service, and for the software running on it. In backend engineering we usually mean the software: a program that waits for requests from clients and sends responses. A client might be a web browser, a mobile app, another server, a command-line program, or a testing tool.
 
-::: tiles
-- **A browser** loading a page
-- **A mobile app** fetching data
-- **Another server** asking for something
-- **A command-line program** scripting a task
-- **An API testing tool** you, checking your work
-:::
-
-Whoever it is, the server has the same five jobs:
-
-::: flow
-1. **Receive** Take in the incoming message.
-2. **Understand** Work out what the client is asking for.
-3. **Decide** Choose what to do about it.
-4. **Produce** Build an appropriate response.
-5. **Send** Return it to the client.
-:::
+Whatever the client, the server has the same jobs: receive the incoming communication, understand what is being asked, decide what to do, produce a response, and send it back. The course builds each of these from the ground up.
 
 ### HTTP, the shared language
 
-HTTP is a **protocol**: an agreed set of conventions so that two programs that have never met can understand each other. It defines requests, responses, methods, headers, status codes and how data travels.
+Two programs that have never met need agreed rules in order to understand each other. A set of such rules is called a **protocol**. On the web, clients and servers speak **HTTP** (Hypertext Transfer Protocol), which defines requests and responses, methods, headers, status codes and how data is transmitted.
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 460 272" role="img" aria-label="Step-through diagram: The client writes a request: what it wants (GET) and where (/books/42). It hands the request across the counter to the server. The server reads it, works out what’s being asked, and finds book 42. It sends back a response: a status (200 OK) and the book’s details. The exchange is complete.">
@@ -662,7 +680,7 @@ HTTP is a **protocol**: an agreed set of conventions so that two programs that h
 <figcaption>HTTP is the counter between client and server: one request across, one response back.</figcaption>
 </figure>
 
-Here’s what that exchange actually looks like. It’s just text:
+An HTTP exchange is just structured text. Here is a client asking for book 42, and the server’s reply:
 
 ```text title="The request"
 GET /books/42 HTTP/1.1
@@ -677,20 +695,15 @@ Content-Type: application/json
 {"id": 42, "title": "Treasure Island", "price": 350}
 ```
 
-::: anatomy Reading the exchange
-- `GET` **The method.** What the client wants to do: here, read something.
-- `/books/42` **The path.** Which thing it wants.
-- `Host:`<br>`Accept:` **Headers.** Extra information, like “I’d like JSON, please”.
-- `200 OK` **The status.** How it went. 200 means success.
-- `{"id": 42, …}` **The body.** The actual data.
-:::
+Reading it line by line: `GET` is the **method**, the kind of operation requested — here, reading something. `/books/42` is the **path**, which resource is wanted. `Host` and `Accept` are **headers**, extra information about the request; this one says the client would like JSON, a common text format for data. In the response, `200 OK` is the **status code** — 200 means success; you will also meet `201 Created`, `404 Not Found` and `500 Internal Server Error`. After the headers comes the **body**: the data itself.
 
-> [!TECHNICAL] A few status codes you’ll see constantly
-> `200 OK` it worked. `201 Created` something new was made. `404 Not Found` there’s nothing at that address. `500 Internal Server Error` the server broke while trying.
+### Handling requests
 
-### Routing: the sorting office
+Receiving a request is only the beginning. A bookstore server might receive requests to list books, fetch one book, create a book, change one or delete one — all arriving at the same server. For each, the server must answer five questions: what request arrived, what information does it contain, what operation is being requested, what should happen, and what response should be returned. Answering them is called **request handling**, and it is the basis of all server-side logic.
 
-One server receives all sorts of requests: list the books, show one book, add a book, change one, delete one. **Routing** decides which code handles which request, using the URL, the HTTP method, parameters and more.
+### Routing
+
+Requests are told apart by their characteristics — mainly the URL path and the HTTP method, but also parameters and other information. **Routing** is the process of directing each request to the code responsible for it.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 250" role="img" aria-label="Routing is the sorting office: the method and the address decide which pigeonhole a request belongs in.">
@@ -708,60 +721,43 @@ One server receives all sorts of requests: list the books, show one book, add a 
 
 | Request | Likely meaning |
 |---|---|
-| `GET /books` | Get the list of books |
-| `GET /books/42` | Get one particular book |
-| `POST /books` | Add a new book |
+| `GET /books` | Retrieve the list of books |
+| `GET /books/42` | Retrieve one particular book |
+| `POST /books` | Create a new book |
 | `DELETE /books/42` | Delete one particular book |
 
-::: sort Route the request
+These examples illustrate the idea rather than specifying a complete application. Without routing, a server would have to untangle the meaning of every request by hand; with it, an application can be organised around the operations it supports.
+
+::: sort Route each request
 - **GET /books** **GET /books/42** **POST /books** **DELETE /books/42**
 - “Show me every book in the shop.” → GET /books: reading the whole collection.
-- “Add this new book to the catalogue.” → POST /books: POST creates something new in a collection.
-- “Remove book 42, it’s out of print.” → DELETE /books/42: DELETE plus the exact book’s address.
+- “Add this new book to the catalogue.” → POST /books: POST creates something new.
+- “Remove book 42, it’s out of print.” → DELETE /books/42: DELETE, with the exact book’s address.
 - “What’s the price of book 42?” → GET /books/42: reading one specific book.
-- “I want to browse everything you’ve got.” → GET /books: still a read of the whole collection.
 :::
 
-> [!NOTE]
-> These routes illustrate the idea; they aren’t a full specification of the app. Designing them well is a subject of its own, coming at the next stop.
+### Testing endpoints
 
-### Testing without a frontend
+An **endpoint** is one address on a server, together with the method used to reach it, such as `GET /books`. Once a server exists, we need to check that each endpoint behaves correctly — and writing code is not the same as knowing it works.
 
-Once a server exists, you need to talk to it and check it behaves. An **API client** lets you send requests directly and inspect what comes back, without building a website first.
+An **API client** is a tool for sending requests to a server directly, without building a website first. With one we can see exactly what we sent, what came back, the status code, the data, and whether the server behaved as expected — including what happens when a request is invalid or incomplete. Backend work often happens before, or independently of, any frontend, so testing endpoints directly is an everyday skill.
 
-::: tiles What you check
-- **The request** what you actually sent
-- **The response** what came back
-- **The status** did it succeed?
-- **The data** is it right?
-:::
+### A task application, by hand
 
-Backend work often happens before, or without, any frontend, so testing the server directly is an everyday skill.
+This part of the course ends by building a task application on the native `http` module. It is more work than using a framework, and that is the point: it makes every responsibility of a server visible. Having felt that work, you will understand why frameworks exist — and what they make easier.
 
-### Building a task app by hand
+> [!REMEMBER] A principle worth keeping
+> Understand the mechanism before you depend on an abstraction that hides it.
 
-The section ends with a task app built on the native `http` module. It’s slower than reaching for a framework, and that’s the point: you feel every responsibility a server carries, which is exactly what makes frameworks make sense later.
+## Express and the bookstore
 
-::: idea
-Understand the mechanism before you let an abstraction hide it.
-:::
-
-## Stop 4 · Express and the bookstore
-
-After building servers by hand, the course introduces **Express**: the first big step from raw machinery to a framework that simplifies it.
+After building servers by hand, the course introduces **Express**, the first big step from raw machinery to a framework.
 
 ### Why frameworks exist
 
-Build a large app on raw `http` and you’ll write the same plumbing over and over:
+Building a large application directly on the `http` module means dealing with the same chores again and again: handling requests, routing them, parsing incoming data, organising handlers, managing shared processing steps, handling errors. As an application grows, repeating this low-level work becomes tedious and hard to maintain.
 
-::: tiles The chores that repeat
-- **Request handling** every single time
-- **Routing** for every address
-- **Parsing** turning raw input into data
-- **Organising** keeping handlers tidy
-- **Middleware** shared steps
-- **Errors** handling them consistently
-:::
+A **framework** is a structure and set of tools that handles these common tasks for you. **Express** is a web framework for Node.js.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 480 256" role="img" aria-label="A framework isn’t magic. Look under Express’s casing and you’ll find the same gears you turned by hand.">
@@ -777,60 +773,31 @@ Build a large app on raw `http` and you’ll write the same plumbing over and ov
 <figcaption>A framework isn’t magic. Look under Express’s casing and you’ll find the same gears you turned by hand.</figcaption>
 </figure>
 
-::: flow
-1. **Native Node.js HTTP** You work the server’s machinery directly.
-2. **Express** Gives tidy, ready-made tools for the common chores.
-3. **Your application** You spend your time on what makes your app yours.
-:::
+It is important to be clear about what a framework is not. It doesn’t remove the underlying concepts; requests, responses and routes are all still there. It organises and simplifies how we work with them, so that more of our attention can go on the application itself. Express is built on exactly the Node.js capabilities you used by hand.
 
-::: idea
-A framework doesn’t remove the underlying ideas. It organises them, so you can focus on your application.
-:::
+### Unopinionated
 
-### Unopinionated, and what that means for you
+Express is often called **unopinionated**: it provides useful tools without imposing a rigid structure on how the whole application must be organised. That gives you freedom, and freedom has a price — you must make the architectural decisions yourself. This is why the course spends time on how an Express application’s files are organised. The question gradually shifts from “does my code work?” to “how should I divide the responsibilities of my software?”, and that question grows more important as applications grow.
 
-The instructor describes Express as **unopinionated**.
+### REST API design
 
-::: pair
-- **An opinionated framework**
+An **API** (Application Programming Interface) is a defined way for one piece of software to interact with another. A backend API lets a website, a mobile app or another service use the server’s functionality. Designing one means deciding what operations exist, how resources are represented, which URLs to use, which HTTP methods fit each action, what data is sent and what comes back.
 
-  A furnished flat: everything already has its place. Fast to start, but you live by its plan.
-- **Express, unopinionated**
-
-  An empty loft with excellent tools. Total freedom, which means **you** make the architecture decisions.
-:::
-
-That freedom is why the course spends time on **file structure**: how to divide an app’s responsibilities so it stays understandable as it grows. The question changes from “does my code work?” to “how should I divide the jobs in my software?”
-
-### Designing an API people can predict
-
-An **API** is the interface other software uses to talk to yours: a website, a mobile app, another service. REST design principles help that interface make sense. Designing one means deciding:
-
-::: tiles
-- **Operations** what can people do?
-- **Resources** how is each thing represented?
-- **URLs** what addresses should we use?
-- **Methods** which HTTP method fits each action?
-- **Input** what data gets sent?
-- **Output** what comes back?
-:::
-
-::: idea
-The goal isn’t endpoints that work. It’s an interface between systems that is predictable and makes sense.
-:::
+A common approach to web APIs is **REST**, an architectural style that organises an API around **resources** — the things the application manages, such as books, users and orders — rather than around arbitrary commands. The URL identifies the resource (`/books/42`); the HTTP method expresses what to do with it (`GET`, `POST`, `DELETE`…). The goal isn’t just endpoints that work. It is an interface between systems that is predictable and coherent.
 
 ### The bookstore project
 
-Ideas that look simple alone get interesting together. The bookstore combines routing, request handling, application logic, data, API design and code organisation in one project.
+This section is built around a bookstore project, because ideas that look simple on their own become interesting when they interact: routing, request handling, application logic, data, API design and code organisation all meet in one place. Learning here is meant to be active — write the code yourself alongside each lesson rather than only watching. Some lessons are short because they are tightly edited, not because their subject is trivial; expect to spend real time implementing and understanding each one.
 
-> [!INSTRUCTOR] Code along
-> Write the code alongside the videos rather than just watching. Some videos are short because they’re tightly edited, not because the topic is easy, so expect to spend real time on each one.
+## Middleware, modules and MVC
 
-## Stop 4, deeper · Middleware and architecture
+The next step moves from writing individual endpoints to organising whole applications systematically: middleware, modularisation, MVC, scalable API architecture, refactoring, custom modules, and integrating them together.
 
-Next comes the step from writing individual endpoints to organising whole applications: middleware, modularisation, MVC, scalable API architecture, refactoring and custom modules.
+### Middleware
 
-### Middleware: the airport line
+Almost every request needs some of the same processing before it reaches the code that answers it: log it, read its data, check whether the user is logged in, validate what was sent. Written separately in every route, that shared logic is duplicated everywhere, and duplication is expensive: changing the behaviour means changing many places, and one is always forgotten.
+
+**Middleware** solves this. It is code that takes part in handling a request on its way to the final handler, organised as reusable steps that requests pass through in order.
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 568" role="img" aria-label="Step-through diagram: A request arrives, like a traveller with a ticket. Every traveller passes check-in: a middleware that, say, logs the request. Then security: a middleware that checks who you are. Fail here and you go no further. Then passport control: a middleware that checks the data is valid. Each station either waves you on with next() or stops you. At the gate, the route handler does the actual job, like fetching the books. And the response takes off, back to whoever asked.">
@@ -864,21 +831,17 @@ Next comes the step from writing individual endpoints to organising whole applic
 <figcaption>Middleware is the series of checks every request walks through before it reaches its gate.</figcaption>
 </figure>
 
-Middleware is code that takes part in handling a request on its way to the route. Instead of every route repeating the same checks, each check becomes a reusable station that requests pass through:
-
 ```js
-app.use(logRequest);     // every request is logged…
-app.use(checkLoggedIn);  // …then checked…
-app.get("/books", listBooks);  // …then handled
+app.use(logRequest);          // every request is logged…
+app.use(checkLoggedIn);       // …then checked…
+app.get("/books", listBooks); // …then handled
 ```
 
-> [!TECHNICAL]
-> Each middleware either hands the request on by calling `next()`, or ends the journey itself by sending a response, the way security can stop you before the gate.
-
-> [!WARNING] Why bother?
-> Duplication. Copy the same check into twenty routes, and one change means twenty edits, with one inevitably forgotten. Middleware puts shared behaviour in one place.
+Each middleware either passes the request on to the next step (in Express, by calling `next()`) or finishes the journey itself by sending a response — the way an airport security check can stop a passenger before they reach the gate. The exact flow depends on how the middleware is configured, but the principle stays the same: shared behaviour lives in one place.
 
 ### Modularisation
+
+As software grows, putting everything in one file makes it impossible to reason about. **Modularisation** divides a program into separate units — **modules** — each with a clearly defined responsibility: related functions, a particular component, one job.
 
 <div class="sketch-row">
 <figure class="sketch">
@@ -909,42 +872,42 @@ app.get("/books", listBooks);  // …then handled
 </figure>
 </div>
 
-As software grows, one giant file becomes impossible to reason about. **Modularisation** splits it into units with clear jobs, so you can understand one part without holding the whole app in your head. It’s one of the foundations of software you can maintain.
+A project might keep users, products and orders in their own folders, beside the file that starts the server:
+
+```text
+application/
+├── users/
+│   └── user.js
+├── products/
+│   └── product.js
+├── orders/
+│   └── order.js
+└── server.js
+```
+
+The exact structure varies. What matters is that responsibilities are separated, so that you can understand one part of the application without holding all of it in your head at once. That is one of the foundations of maintainable software.
 
 ### MVC
 
-> [!JARGON] MVC
-> Model, View, Controller: a pattern for keeping three different jobs apart.
+**MVC** — Model, View, Controller — is a pattern for organising an application’s responsibilities:
 
-::: tiles
-- **Model** the data, and the rules about it
-- **View** what’s sent back; in an API, usually JSON
-- **Controller** takes the request, coordinates, responds
-:::
+- the **model** represents the application’s data and the rules around it;
+- the **view** is how information is presented;
+- the **controller** receives an action, coordinates what should happen, and responds.
 
-In a backend API the “view” is usually the data sent back rather than a screen, but the core idea is the same: **separate responsibilities**, so no single piece of code does everything.
+In a backend API there is usually no screen to draw, so the “view” is typically the data sent back (often JSON), and the pattern looks a little different from its original setting in graphical applications. The underlying idea is what matters: one piece of code should not handle every aspect of a request.
 
 ### Refactoring
 
-> [!DEFINITION] Refactoring
-> Improving a program’s internal structure **without changing what it does** from the outside.
+**Refactoring** means improving a program’s internal structure without changing what it does from the outside. Suppose a route handler has grown to do request processing, validation, business logic, database operations and error handling all at once. Refactoring might move each of those into its own module. To users, nothing changes. To developers, the code becomes far clearer. Real software never stays tidy by itself; reorganising existing code is an everyday engineering skill.
 
-::: pair
-- **Before**
+## Storing data: relational databases
 
-  One enormous route handler doing request processing, validation, business logic, database work and error handling, all at once.
-- **After**
+This is where a backend gains a long memory. Through a full-stack project, the course covers SQL and the wider NoSQL world, PostgreSQL, PostgreSQL running in Docker, the Drizzle ORM, indexes and foreign keys.
 
-  Small, focused modules, each with one job. From the user’s side, nothing has changed at all.
-:::
+### Why applications need databases
 
-Real software never stays tidy by itself. Refactoring is the everyday skill of tidying it.
-
-## Stop 5 · Relational databases
-
-This is where the backend gains a long memory. Through a full-stack project the course covers SQL (and the wider NoSQL world), PostgreSQL, running PostgreSQL in Docker, the Drizzle ORM, indexes and foreign keys.
-
-### Why apps need databases
+When a user registers, closes the app and comes back tomorrow, their account must still exist. Information held only in a program’s memory disappears when the program stops.
 
 <div class="sketch-row">
 <figure class="sketch">
@@ -975,20 +938,23 @@ This is where the backend gains a long memory. Through a full-stack project the 
 </figure>
 </div>
 
-A bookshop needs to remember books, authors, customers, orders, payments and reviews. A **database** is a system built to store, organise, retrieve and manage exactly that, and to answer harder questions:
+A **database** is a system designed to store, organise, retrieve and manage information so that it **persists**. A bookstore stores books, authors, customers, orders, payments and reviews. And a database system does more than keep them: it helps answer how information should be organised, how to find exactly what is needed, how pieces of information relate, how to avoid duplication, how to keep data consistent, and how to stay fast as the data grows.
 
-::: tiles
-- **Organise** how should data be arranged?
-- **Find** how do we get just what we need?
-- **Relate** how do pieces connect?
-- **Don’t repeat** how do we avoid duplicates?
-- **Stay consistent** how do we keep it correct?
-- **Stay fast** even as the data grows
-:::
+### Tables and SQL
 
-### Tables, and the keys that link them
+A **relational database** organises information into **tables**. Each **row** is one record; each **column** is one kind of information:
 
-A **relational database** keeps data in tables, and **SQL** is the language for talking to it. A bookshop might have these two:
+| id | title | author_id | price |
+|---|---|---|---|
+| 1 | Book A | 4 | 500 |
+| 2 | Book B | 7 | 350 |
+| 3 | Book C | 4 | 700 |
+
+Relational databases are usually used through **SQL** (Structured Query Language), a language for retrieving, inserting, updating and deleting data, and for defining tables and the relationships between them. A request such as “find every book cheaper than 500” is written in SQL, and the database works out how to answer it.
+
+### Foreign keys
+
+Notice that the books table doesn’t repeat each author’s details. It stores an `author_id` that **refers** to a row in a separate `authors` table:
 
 <figure class="diagram fk-diagram">
 <div class="fk-tables">
@@ -1005,27 +971,22 @@ A **relational database** keeps data in tables, and **SQL** is the language for 
 <figcaption>Matching colours are the relationship. Books don’t copy their author’s details; <code>author_id</code> points at the author’s row.</figcaption>
 </figure>
 
-Books don’t copy their author’s details; each one points to its author by id. That pointer is a **foreign key**, and it lets the database represent relationships explicitly:
-
-::: tiles
-- **Book → author** a book belongs to an author
-- **Order → customer** an order belongs to a customer
-- **Review → user** a review belongs to a user
-- **Order → products** an order can hold many products
-:::
-
-::: idea
-A database doesn’t just store facts. It stores how facts relate.
-:::
+A **foreign key** is a rule in the database that makes this relationship explicit: every `author_id` in `books` must match a real `id` in `authors`. The database itself then protects the data’s integrity — it will refuse a book that points to an author who doesn’t exist, instead of relying entirely on application code to get it right. The same idea expresses that an order belongs to a customer, a review belongs to a user, or an order contains several products. A relational database doesn’t just store isolated facts; it stores how facts relate.
 
 > [!PREDICT]- Author A publishes a new book. How many rows change in the `authors` table?
-> None. You add one row to `books` with `author_id` 4. The author already exists, so nothing about them needs copying or changing.
+> None. A new row is added to `books` with `author_id` 4. The author already exists, so nothing about them is copied or changed.
 
-### PostgreSQL, in a box
+### PostgreSQL
 
-The course uses **PostgreSQL**, a relational database system, and works with it as part of a real backend rather than as abstract theory. It also runs PostgreSQL **inside Docker**: instead of installing the database straight onto your computer, it runs in a container. That’s your first taste of reproducible environments; Docker itself gets a whole stop later.
+It helps to separate three related terms. A **relational database** is a category of database. **SQL** is the language used to work with relational databases. **PostgreSQL** is one particular relational database system — the one this course uses, and studies as part of a working backend rather than as abstract theory.
 
-### ORMs: a translator between two languages
+### PostgreSQL in Docker
+
+Installing a database directly on your computer means dealing with versions, configuration and differences between machines — your PostgreSQL may not match a teammate’s. The course instead runs PostgreSQL inside **Docker**, which packages software into isolated, reproducible environments called containers. Docker gets its own section later; for now, the connection to notice is that an application needs a database, and Docker offers a cleaner, repeatable way to package and run that database.
+
+### ORMs and Drizzle
+
+Writing SQL directly is powerful, but as applications grow, developers often prefer to work with the database through the programming language they are already using. An **ORM** (Object-Relational Mapping tool) provides that layer: it connects constructs in your application code to structures in a relational database. This course uses **Drizzle ORM**.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 470 250" role="img" aria-label="An ORM is a translator: you speak JavaScript, it speaks SQL to the database for you.">
@@ -1041,21 +1002,16 @@ The course uses **PostgreSQL**, a relational database system, and works with it 
 <figcaption>An ORM is a translator: you speak JavaScript, it speaks SQL to the database for you.</figcaption>
 </figure>
 
-An **ORM** (Object-Relational Mapping) lets your JavaScript or TypeScript code work with a relational database through constructs from your own language. The course uses **Drizzle**.
+The chain looks like this: your JavaScript or TypeScript code calls the ORM; the ORM produces database operations (SQL); PostgreSQL stores and manages the data.
 
-::: flow
-1. **Your application** JavaScript or TypeScript code.
-2. **The ORM, Drizzle** an application-friendly way to ask for data.
-3. **SQL** what actually gets sent to the database.
-4. **PostgreSQL** stores and manages the data.
-:::
+> [!WARNING] An ORM does not replace the database
+> Tables, relationships, queries, SQL, indexes, constraints and database behaviour all still matter. The ORM is a layer you work through, not a substitute for understanding what lies beneath it.
 
-> [!WARNING]
-> An ORM doesn’t replace the database, or the need to understand it. Tables, relationships, queries, SQL, indexes and constraints all still matter. The ORM is a layer, not a shortcut around knowledge.
+The course also explains why Drizzle in particular was chosen and how it differs from other ORMs. Different ORMs have different philosophies and trade-offs, so the goal is to understand the problem ORMs solve first, and Drizzle’s approach to it second, rather than to memorise syntax.
 
-Why Drizzle in particular? The course covers what an ORM is, why Drizzle was chosen, and how it differs from other ORMs. The aim is to understand the problem ORMs solve first, and Drizzle’s approach second, rather than memorising syntax.
+### Indexes
 
-### Indexes: the back of the book
+Finding one topic in a thousand-page book by reading every page is slow. The index at the back takes you straight to the right page.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 236" role="img" aria-label="An index takes you straight to the right page instead of reading the whole book. Database indexes do the same for rows.">
@@ -1071,24 +1027,13 @@ Why Drizzle in particular? The course covers what an ORM is, why Drizzle was cho
 <figcaption>An index takes you straight to the right page instead of reading the whole book. Database indexes do the same for rows.</figcaption>
 </figure>
 
-::: pair
-- **Without an index**
+A database faces the same problem. Without help, finding matching rows in a huge table may mean examining every row. An **index** is an extra data structure the database maintains so it can locate rows quickly without scanning everything.
 
-  The database may have to check every row, like reading the whole book to find one topic.
-- **With an index**
+Indexes are not free. They take up storage, and every time data is inserted, updated or deleted, the indexes must be updated too. So understanding indexes means understanding both sides: which searches they speed up, and what they cost. They are added for the ways an application actually reads its data, not everywhere.
 
-  It can jump straight to the right rows, like turning to the index at the back.
-:::
+## Authentication and authorization
 
-> [!TECHNICAL] Indexes aren’t free
-> They take up storage, and every insert, update and delete has to keep them up to date. Using them well means understanding both what they speed up and what they cost.
-
-## Stop 6 · Who are you, and what may you do?
-
-> [!INSTRUCTOR] For everyone
-> The instructor recommends this section to every single learner.
-
-Almost every app needs answers to four questions: Who is using this? Are they really who they claim? What are they allowed to do? Which things can they reach? Those split neatly into two ideas.
+Every learner should study this section, whatever kind of backend they plan to build, because almost every application must answer four questions: who is using it, whether they really are who they claim to be, what they are allowed to do, and which resources they may reach. Those questions split into two separate ideas.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 470 270" role="img" aria-label="At the desk they check who you are. Your key card then decides which doors open.">
@@ -1104,28 +1049,23 @@ Almost every app needs answers to four questions: Who is using this? Are they re
 <figcaption>At the desk they check who you are. Your key card then decides which doors open.</figcaption>
 </figure>
 
-::: pair
-- **Authentication**
+**Authentication** is establishing identity. It answers *who are you?* — for example, by checking an email address and password against a stored account. **Authorization** is deciding permissions. It answers *what are you allowed to do?* Two people may both be authenticated, yet one may only view and edit their own content while the other may also delete other people’s content, manage accounts and use administrative features.
 
-  Establishing identity. *Who are you?* “Is this really User A?”
-- **Authorization**
+> [!REMEMBER]
+> Authentication establishes identity. Authorization decides permissions. Logging in does not mean you may do everything.
 
-  Deciding permissions. *What may you do?* “What is User A allowed to do?”
-:::
-
-::: sort Who are you, or what may you do?
+::: sort Authentication or authorization?
 - **Authentication** **Authorization**
-- Typing your password to log in. → Authentication: you’re proving who you are.
+- Typing your password to log in. → Authentication: you are proving who you are.
 - Only the author of a post can edit it. → Authorization: the app knows who you are; this is about permission.
-- Scanning your fingerprint to open the app. → Authentication: another way of proving identity.
+- Scanning your fingerprint to unlock the app. → Authentication: another way of proving identity.
 - Admins can delete anyone’s comment. → Authorization: a permission that comes with a role.
-- Entering the six-digit code from your phone. → Authentication: a second proof that it’s really you.
-- A free account can’t open the premium lessons. → Authorization: you’re known, just not allowed in.
+- A free account can’t open the premium lessons. → Authorization: you are known, just not allowed in.
 :::
 
 ### Sessions and JWTs
 
-HTTP treats every request like a stranger: each one arrives on its own. So after you log in, the app needs a way to recognise your *next* request as you. The course builds both of the main approaches.
+There is a complication. HTTP treats every request on its own: the server doesn’t automatically remember that the person sending this request is the one who logged in a minute ago. After logging in, an application needs a way to recognise that later requests belong to an authenticated user. The course builds the two main approaches.
 
 <div class="sketch-row">
 <figure class="sketch">
@@ -1156,23 +1096,18 @@ HTTP treats every request like a stranger: each one arrives on its own. So after
 </figure>
 </div>
 
-::: pair
-- **Session-based**
+With **session-based authentication**, the server keeps a record of the logged-in user — the **session** — and gives the client an identifier for it, usually stored in a cookie. The client sends the identifier with each request, and the server looks up who it belongs to, like handing in a numbered cloakroom ticket.
 
-  The server keeps your login state and gives you an identifier, usually stored in a cookie, which you send back with each request.
-- **JWT-based**
+With **JWT-based authentication**, the server gives the client a **JSON Web Token**: a compact token containing claims about the user, such as their id, and a cryptographic signature. The client sends the token with each request, and the server verifies the signature instead of looking anything up.
 
-  You carry a signed **JSON Web Token** containing claims about you. The server checks the signature instead of looking you up.
-:::
+> [!WARNING] Signed is not secret
+> A JWT’s contents are encoded, not encrypted: anyone holding one can read them. The signature prevents the token from being *altered*, not from being *read*.
 
-> [!TECHNICAL]
-> A JWT’s contents are only encoded, not encrypted: anyone who holds one can read it. The signature stops it being *changed*, not *read*, so never put secrets inside one.
+Neither approach is universally better. The aim is to understand how each works, how it is implemented, what problems it addresses, and where it fits in an application’s architecture.
 
-::: idea
-Neither is simply better. The goal is to know how each works, what problem it solves, and where it fits.
-:::
+### Role-based access control
 
-### Roles: RBAC
+Assigning every permission to every user one by one quickly becomes unmanageable. **Role-based access control** (RBAC) instead grants permissions to **roles**, and gives each user a role.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 210" role="img" aria-label="Role-based access control: hand people a keyring for their role, instead of cutting keys one by one.">
@@ -1188,17 +1123,21 @@ Neither is simply better. The goal is to know how each works, what problem it so
 <figcaption>Role-based access control: hand people a keyring for their role, instead of cutting keys one by one.</figcaption>
 </figure>
 
-**Role-based access control** gives permissions to roles, and roles to users, instead of granting every permission to every person one by one.
-
 | Role | Example permissions |
 |---|---|
 | User | Read and manage their own information |
 | Moderator | Moderate content |
 | Administrator | Manage application-wide resources |
 
-## Stop 5, again · MongoDB and documents
+This is an illustrative example; the point is that access control can be organised around roles rather than individuals.
 
-Relational databases aren’t the only route. The course also covers **MongoDB**, a popular NoSQL database, and how it fits into Node.js apps.
+## Documents and MongoDB
+
+Relational databases are not the only way to store data. A broad family of databases, grouped under the name **NoSQL**, organise data in other ways. The course covers one of the most widely used: **MongoDB**.
+
+### Documents and collections
+
+MongoDB is **document-oriented**. Instead of rows in tables, it stores **documents** — records whose structure looks a lot like JSON — grouped into **collections**.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 236" role="img" aria-label="MongoDB keeps documents in collections, like folders in a drawer. A document can even hold a smaller document inside it.">
@@ -1214,8 +1153,6 @@ Relational databases aren’t the only route. The course also covers **MongoDB**
 <figcaption>MongoDB keeps documents in collections, like folders in a drawer. A document can even hold a smaller document inside it.</figcaption>
 </figure>
 
-MongoDB is **document-oriented**. Instead of rows in tables, it stores documents in collections, and a document looks a lot like JSON:
-
 ```json
 {
   "name": "Alice",
@@ -1226,39 +1163,37 @@ MongoDB is **document-oriented**. Instead of rows in tables, it stores documents
 }
 ```
 
-Notice that `preferences` is a small document tucked inside the bigger one. Nesting like this is natural in MongoDB.
+A document holds fields and values, and can contain smaller documents inside it, as `preferences` does here. MongoDB and PostgreSQL are not two names for the same thing: they represent different approaches to organising information, and the right choice depends on the structure and needs of an application. Learning both gives a broader understanding of data storage.
 
-### CRUD: the four verbs of data
+### CRUD
 
-::: tiles
-- **Create** add new information
-- **Read** retrieve information
-- **Update** change what’s there
-- **Delete** remove it
-:::
+Whatever the database, applications perform four basic operations on data, known together as **CRUD**:
 
-A task app is CRUD in miniature: create a task, view your tasks, update one, delete one. These four operations turn up in almost every backend you’ll ever build.
+| Operation | Meaning | Usually sent as |
+|---|---|---|
+| **C**reate | Add new information | `POST` |
+| **R**ead | Retrieve information | `GET` |
+| **U**pdate | Modify existing information | `PUT` or `PATCH` |
+| **D**elete | Remove information | `DELETE` |
 
-> [!TECHNICAL] CRUD and HTTP
-> They usually line up with HTTP methods: Create with `POST`, Read with `GET`, Update with `PUT` or `PATCH`, and Delete with `DELETE`.
+A task application is CRUD in miniature: create a task, view your tasks, change one, delete one. Much of everyday backend development is creating, reading, updating and deleting information well.
 
-MongoDB isn’t studied in isolation either. It’s wired into Node.js, Express, middleware and authentication, so you learn how the whole application and its database cooperate.
+### MongoDB in a real application
 
-> [!INSTRUCTOR] About aggregation
-> There’s an introduction to the aggregation pipeline here, and a dedicated section later. Study the dedicated section before starting the next major project.
+MongoDB isn’t studied in isolation. It is integrated with Node.js, Express, middleware and authentication, so you learn how an application and its database cooperate.
 
-## Stop 7 · The URL shortener
+### A first look at aggregation
 
-The first big project: a URL shortener. A long link goes in, a short one comes out.
+This section also introduces MongoDB’s **aggregation pipeline**, which has a dedicated section of its own later. That later section should be completed before the next major project, which relies on it heavily.
 
-::: pair
-- **The original URL**
+## Project: the URL shortener
 
-  `https://example.com/articles/technology/backend-development/an-extremely-long-article-url`
-- **The short URL**
+The first major project is a **URL shortener**: give it a long link and it produces a short one.
 
-  `https://short.example/a7xK2`
-:::
+| | |
+|---|---|
+| Original URL | `https://example.com/articles/technology/backend-development/an-extremely-long-article-url` |
+| Shortened URL | `https://short.example/a7xK2` |
 
 <figure class="sketch">
 <svg viewBox="0 0 440 340" role="img" aria-label="A URL shortener is an iceberg: one small box on the surface, a great deal of engineering underneath.">
@@ -1274,10 +1209,9 @@ The first big project: a URL shortener. A long link goes in, a short one comes o
 <figcaption>A URL shortener is an iceberg: one small box on the surface, a great deal of engineering underneath.</figcaption>
 </figure>
 
-> [!INSTRUCTOR] Look under the hood
-> The instructor suggests looking at services like Bitly and Dub to appreciate how much infrastructure sits behind such a simple-looking feature.
+The feature looks almost trivial. Services such as Bitly and Dub show how much infrastructure actually lies behind it. A simple feature can require a surprisingly sophisticated backend.
 
-### The six things it must do
+### What it must do
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 568" role="img" aria-label="Step-through diagram: A user hands the service a long URL. The backend validates it: is it present, and is it really a URL? It generates or assigns a short identifier. It stores the relationship between the identifier and the original URL. Later, anyone can open the short link. The backend looks up the original URL and redirects the visitor there.">
@@ -1309,32 +1243,24 @@ The first big project: a URL shortener. A long link goes in, a short one comes o
 <figcaption>The six things every URL shortener must do. A production one does a great deal more.</figcaption>
 </figure>
 
-And a production version needs a great deal more:
+A production-grade shortener needs much more than those six steps: authentication, validation, database management, URL management, middleware, configuration, security, deployment, error handling, and managing users and their links.
 
-::: tiles
-- **Authentication** whose links are these?
-- **Validation** is the input sane?
-- **The database** storing it reliably
-- **Link management** edit, list, remove
-- **Middleware** shared checks
-- **Configuration** per environment
-- **Security** abuse and attacks
-- **Deployment** running it for real
-- **Errors** handling them gracefully
-:::
+### The technology stack
 
-### The toolkit
+| Technology | Role in the project |
+|---|---|
+| Express | Backend framework |
+| Drizzle ORM | Database interaction |
+| PostgreSQL | Relational database |
+| JWT | Authentication |
+| Zod | Validation |
+| Docker | Containerisation and environment management |
 
-::: terms Flip each card to see its job
-- **Express** The backend framework: routes, middleware and the server itself.
-- **Drizzle ORM** Talks to the database from your JavaScript code.
-- **PostgreSQL** The relational database that stores users and their links.
-- **JWT** Authentication: proves who is making each request.
-- **Zod** Validation: checks that incoming data has the right shape.
-- **Docker** Packages the app and its environment so it runs anywhere.
-:::
+The purpose of combining these is to move beyond isolated tools and learn how they are integrated into one complete application.
 
 ### Validation with Zod
+
+A backend must never assume that incoming information is correct. A value may be missing, in the wrong format, of the wrong type, far too long — or deliberately malicious. **Validation** is checking that incoming information meets the application’s requirements before it is used.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 460 250" role="img" aria-label="Validation is the bouncer at the door: anything that doesn’t match the schema doesn’t get in.">
@@ -1350,7 +1276,7 @@ And a production version needs a great deal more:
 <figcaption>Validation is the bouncer at the door: anything that doesn’t match the schema doesn’t get in.</figcaption>
 </figure>
 
-An application should never blindly trust incoming data. **Validation** asks: is the required field there? Is it in the right format? Is the value valid? Does the request meet the app’s rules? Zod lets you describe the shape you expect as a **schema**, and check every input against it:
+**Zod** is a library for defining the expected shape of data, called a **schema**, and checking input against it:
 
 ```js
 // A sketch of the idea
@@ -1359,29 +1285,23 @@ const shortenRequest = z.object({
 });
 ```
 
-### Configuration across environments
+Think of validation as a boundary: information arriving from outside the application is not trustworthy simply because a client sent it.
 
-The same app behaves differently in **development**, **testing** and **production**: different databases, different secrets, different settings. The project manages configuration and authentication properly, alongside Docker.
+### Configuration and authentication
 
-::: idea
-This is where separate ideas stop being separate. Node.js, Express, data, authentication, validation, middleware, configuration and Docker start forming one coherent system.
-:::
+Applications run in several **environments** — development on your own computer, testing, and production for real users — and each needs different settings: different databases, different secret keys. The project manages this **configuration** properly, alongside authentication and Docker, exposing the practical concerns that appear as soon as an application moves beyond the simplest examples.
 
-## Stop 8 · Docker and the cloud
+### Why this project matters
 
-> [!INSTRUCTOR] A course within the course
-> The instructor describes this section as a substantial standalone course in its own right.
+The URL shortener is a foundational project because it is where separate ideas stop being separate. Node.js, Express, database interaction, authentication, validation, middleware, configuration, Docker and application structure all start to form one coherent system.
 
-### “It works on my machine”
+## Docker and deployment
 
-::: pair
-- **Without Docker**
+Docker is a substantial subject — effectively a course within the course. It covers Docker fundamentals, networking, volumes, custom builds, Docker Compose, debugging, and deploying to AWS with ECR and ECS.
 
-  Your app needs Node.js, certain packages, PostgreSQL and some settings. Your teammate has different versions, or is missing one. It works for you and breaks for them.
-- **With Docker**
+### The problem Docker solves
 
-  The app and the environment it needs are packed together and run the same way everywhere.
-:::
+Software is more than source code. To run, an application may need a particular runtime, specific dependencies, configuration, other services and particular versions of all of them. A program that works perfectly on one computer can break on another simply because the environments differ — a different version installed, a setting missing, a dependency behaving differently.
 
 <figure class="sketch is-wide">
 <svg viewBox="0 0 470 260" role="img" aria-label="Docker packs each part of your system into a standard container that runs the same on any ship.">
@@ -1397,26 +1317,35 @@ This is where separate ideas stop being separate. Node.js, Express, data, authen
 <figcaption>Docker packs each part of your system into a standard container that runs the same on any ship.</figcaption>
 </figure>
 
-Docker packages an application, together with the environment it needs, into a **container**. The broad aim is software environments that are **reproducible** and **manageable**.
+Docker packages an application together with the environment it needs, so that it runs the same way wherever it goes. The aim is environments that are **reproducible** and **manageable**.
 
-> [!TECHNICAL]
-> Containers share the host computer’s operating-system kernel rather than each running a whole operating system of its own, which is a big part of why they start in seconds. How that differs from virtual machines comes in the Docker lectures.
+### Images and containers
 
-### What the Docker section covers
+Two terms sit at the centre of Docker. An **image** is a packaged, unchanging definition of an environment: the application, its dependencies and its configuration. A **container** is a running instance of an image. You can start many containers from the same image.
 
-::: terms Flip each card to see what it means
-- **Images** The packed template your containers are made from.
-- **Containers** A running instance of an image: your app, in its box.
-- **Networking** How containers talk to each other, to your computer and to the outside world.
-- **Volumes** Storage that outlives any single container.
-- **Custom builds** Writing your own images instead of only using ready-made ones.
-- **Compose** One file that describes and runs a whole multi-container setup.
-- **Debugging** Finding out why a container won’t start, connect or behave.
-- **ECR** Amazon’s registry for storing your container images.
-- **ECS** Amazon’s service for running and managing your containers.
-:::
+<figure class="sketch is-wide">
+<svg viewBox="0 0 460 240" role="img" aria-label="An image is the recipe and the cutter. Each container is one cookie made from it: you can bake as many as you like.">
+<g class="washes">
+<rect class="w-paper" x="30" y="40" width="120" height="150" rx="4"/><path class="w-grey" d="M226 58l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><path class="w-ochre" d="M330 70l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><path class="w-orange" d="M390 82l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><path class="w-ochre" d="M346 138l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><path class="w-yellow" d="M408 150l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/>
+</g>
+<g class="ink">
+<rect x="30" y="40" width="120" height="150" rx="4"/><path class="thin" d="M44 66h70M44 84h88M44 102h60M44 120h80M44 138h52"/><path d="M226 58l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><path class="thin" d="M226 58v-14"/><path d="M156 110 Q176 110 196 110M196 110L188.8 113.5M196 110L188.8 106.5"/><path d="M262 110 Q281 110 300 110M300 110L292.8 113.5M300 110L292.8 106.5"/><path d="M330 70l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><path d="M390 82l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><path d="M346 138l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/><path d="M408 150l8 18 20 2-15 13 5 20-18-10-18 10 5-20-15-13 20-2z"/>
+</g>
+<text class="t-hand" x="90" y="214" text-anchor="middle" style="font-size:16px;">the image</text><text class="t-sub" x="90" y="232" text-anchor="middle" style="font-size:12.5px;">a frozen recipe</text><text class="t-hand" x="370" y="214" text-anchor="middle" style="font-size:16px;">containers</text><text class="t-sub" x="370" y="232" text-anchor="middle" style="font-size:12.5px;">running copies, made from it</text>
 
-### Volumes: keep the data, replace the box
+</svg>
+<figcaption>An image is the recipe and the cutter. Each container is one cookie made from it: you can bake as many as you like.</figcaption>
+</figure>
+
+A container is isolated from other software on the machine, but it is not a whole separate computer. Containers share the host computer’s operating-system kernel rather than each running a complete operating system, which is a large part of why they start in seconds. How that differs from a virtual machine is explained in the Docker lectures.
+
+### Networking
+
+Applications made of several parts must communicate: a backend container with a database container, with other services, with external APIs, with the host machine. **Docker networking** provides the mechanisms for containers to reach each other and the outside world, which matters as soon as a system has more than one service.
+
+### Volumes
+
+Containers are designed to be disposable: you stop, remove and recreate them freely. But a database holds information that must not vanish when its container is replaced. A **volume** is storage that lives outside any single container’s lifecycle, so data persists while containers come and go.
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 236" role="img" aria-label="Step-through diagram: A database runs in a container, but its data lives in a volume outside it. Containers are disposable: you can stop, delete and rebuild them freely. A new container connects to the same volume, and every record is still there.">
@@ -1442,7 +1371,21 @@ Docker packages an application, together with the environment it needs, into a *
 <figcaption>Volumes keep data safe while the containers around it come and go.</figcaption>
 </figure>
 
-### From laptop to cloud
+### Custom builds
+
+Ready-made images exist for common software, but your own application needs an environment tailored to it: particular dependencies, configuration, your code, and instructions for starting it. Docker lets you build **custom images**, describing that environment so it can be recreated exactly — a central step in packaging applications for deployment.
+
+### Docker Compose
+
+A typical development environment might need a backend server, a database and another supporting service. Starting and configuring each container separately becomes tedious. **Docker Compose** lets you describe the whole multi-container setup in one configuration file and manage it as a unit.
+
+### Debugging
+
+Knowing a technology means more than making it work when everything goes right. It means investigating when it doesn’t: a container that won’t start, services that can’t reach each other, missing configuration, a volume not mounted, a broken image. Debugging works best as investigation rather than guessing: state what you expected, observe what actually happened, find where the two differ, gather evidence, and test the smallest experiment that could confirm or rule out your idea.
+
+### Deploying to AWS
+
+Eventually an application must run somewhere other than your own computer, so other people can use it. **Cloud platforms** rent out computing infrastructure for this; **AWS** (Amazon Web Services) is one of them. Two of its services matter here: **Amazon ECR** (Elastic Container Registry) stores container images, and **Amazon ECS** (Elastic Container Service) runs and manages containers.
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 380" role="img" aria-label="Step-through diagram: It starts as application code, with instructions for building its environment. A Docker build packs code and environment together into an image. The image is pushed to ECR, Amazon’s registry where images are stored. ECS pulls the image and runs it as containers in the cloud, keeping them running.">
@@ -1468,14 +1411,19 @@ Docker packages an application, together with the environment it needs, into a *
 <figcaption>From your laptop to the cloud, simplified. Real deployments add networking, permissions and configuration.</figcaption>
 </figure>
 
-The takeaway is that the course connects building an application with the infrastructure it actually runs on.
+This is the simplified path. A real deployment also involves networking, permissions, configuration and other infrastructure. What matters now is the connection the course makes: from building an application to the infrastructure where it actually runs.
 
 ## The aggregation pipeline
 
-> [!INSTRUCTOR] The instructor’s favourite
-> A firm piece of advice: don’t start the next project without this section, even if you think you already know MongoDB. Knowing MongoDB isn’t the same as knowing what it can really do.
+MongoDB’s aggregation pipeline gets its own dedicated section, and it deserves careful attention, even from someone who already knows basic MongoDB — knowing how to store and fetch documents is not the same as understanding what MongoDB can really do. The next project uses it extensively, so it should be understood properly before moving on.
 
-CRUD handles one document at a time. Real questions are bigger: filter, transform, group, calculate, combine, reshape and summarise. The **aggregation pipeline** answers them inside the database, as a series of stages.
+### Beyond basic operations
+
+CRUD works on individual records. Real questions often concern many records at once: how much revenue came in, which books sold most, how many orders each customer placed, what the average order is worth. Answering them means filtering, transforming, grouping, calculating, combining, restructuring and summarising data. Doing this inside the database, close to the data, is called **aggregation**.
+
+### The pipeline
+
+The word **pipeline** describes the idea well. Documents enter at one end and pass through a sequence of **stages**; each stage performs one operation and passes its result to the next.
 
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 470" role="img" aria-label="Step-through diagram: Documents go in at the top: say, every order the bookshop has ever taken. Stage 1 filters them, keeping only this month’s orders. Stage 2 groups what’s left, one pile per book. Stage 3 calculates: copies sold per book, sorted from most to least. Out comes a small, useful result: this month’s best-sellers. All inside the database.">
@@ -1504,18 +1452,18 @@ CRUD handles one document at a time. Real questions are bigger: filter, transfor
 <figcaption>The aggregation pipeline: each stage does one job and passes its result to the next.</figcaption>
 </figure>
 
-> [!TECHNICAL] Stage names you’ll meet
-> Each stage is written with a `$`: `$match` filters, `$group` groups, `$sort` sorts, `$project` reshapes, and `$lookup` pulls in matching documents from another collection.
+Each stage has a name beginning with `$`: `$match` filters, `$group` groups, `$sort` orders results, `$project` reshapes them, and `$lookup` brings in matching documents from another collection. This is an introductory mental model; the actual pipeline has many stages, each with its own behaviour, and the dedicated section covers them in depth.
 
-::: idea
-A big project is far easier when you’ve studied its building blocks first. The course builds prerequisites deliberately, so respect the order.
-:::
+> [!TIP] Study building blocks before combining them
+> A project is far easier when its underlying concepts have been studied first. The course builds prerequisites deliberately; following its order pays off.
 
-## Stop 7, the big one · A Basecamp-style app
+## Project: a project-management application
 
-The largest project: a project-management app inspired by **Basecamp**, where teams organise projects and work together. It’s about six hours of content, with more on the way. Not a small CRUD exercise, but a look at what production-oriented software really takes.
+The largest project is a project-management application inspired by **Basecamp**, a platform where teams organise projects and work together. It runs to about six hours of material, with more being added. This is not a small CRUD exercise; it shows what it takes to build a substantial, production-oriented application.
 
-### Plan first: the PRD
+### Requirements before code
+
+The project begins not with code but with **PRDs** — Product Requirements Documents.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 236" role="img" aria-label="Before any code, the plan. A PRD says what the product must do, for whom, and within what limits.">
@@ -1531,19 +1479,11 @@ The largest project: a project-management app inspired by **Basecamp**, where te
 <figcaption>Before any code, the plan. A PRD says what the product must do, for whom, and within what limits.</figcaption>
 </figure>
 
-> [!JARGON] PRD
-> **Product Requirements Document.** It describes the problem being solved, who it’s for, the features needed, how they should behave, and the constraints and requirements.
+A PRD describes what a product or feature must achieve: the problem it solves, who will use it, the functionality required, how it should behave, and the constraints it must respect. Starting here marks a shift in perspective. The question is no longer only “what code should I write?” but “what are we trying to build, and what must the software do?”
 
-::: pair
-- **The old question**
+### Projects, teams and their data
 
-  “What code should I write?”
-- **The better question**
-
-  “What are we building, and what must the software do?”
-:::
-
-### Projects, teams, and the web between them
+The application has many projects and teams, with users participating in them, collaborating, and holding different responsibilities. That immediately raises data-modelling questions: what exactly is a project, a team, a user? How are users connected to projects? Can one user belong to several projects, or one project contain several teams? What should be stored about each of those connections?
 
 <figure class="sketch">
 <svg viewBox="0 0 440 300" role="img" aria-label="Nothing in a real app stands alone. Users, teams, projects and tasks form a web of relationships, and modelling it well is half the job.">
@@ -1559,33 +1499,25 @@ The largest project: a project-management app inspired by **Basecamp**, where te
 <figcaption>Nothing in a real app stands alone. Users, teams, projects and tasks form a web of relationships, and modelling it well is half the job.</figcaption>
 </figure>
 
-Projects, teams and users immediately raise modelling questions:
+Answering them leads straight back to database models, relationships and foreign keys. Entities in a real application do not exist independently; they form a web of relationships, and representing it well is one of the central challenges of backend development.
 
-::: tiles
-- **Project** what is one, exactly?
-- **Team** and what is a team?
-- **User** and what is a user?
-- **Links** how do users join projects?
-- **Many** can one user be in many projects?
-- **Details** what do we store about each link?
-:::
+### What the project covers
 
-### What you’ll build
+The project is backend-focused, and covers a broad set of real responsibilities:
 
-::: terms Flip each card for what it involves
-- **Environment files** Configuration such as database connections and credentials, kept out of the code.
-- **Database models** How users, projects, teams and tasks are represented.
-- **Registration** Receive details, validate them, check the rules, store the user, perhaps verify their email.
-- **Email** Verification, password recovery and notifications, through an external email service.
-- **Access & refresh tokens** Two kinds of token with two different jobs.
-- **Secure logout** Making sure old credentials can’t keep being used.
-- **Password recovery** Forgot-password and reset-password flows, done safely.
-- **Relationships** How models connect, and the keys that link them.
-- **Aggregation** Pipelines that turn raw data into useful answers.
-- **Route testing** Checking every endpoint behaves.
-:::
+- **Environment files**, which hold configuration such as database connection details and credentials outside the code, so the same application can run in different environments.
+- **Database models** for users, projects, teams and tasks.
+- **User registration**: receiving a new user’s information, validating it, checking requirements such as whether the account already exists, storing the user securely, and possibly starting email verification.
+- **Sending email** for account verification, password recovery and notifications — the application now depends on an external service, a common feature of modern systems.
+- **Access tokens and refresh tokens**, and the difference between them.
+- **Secure logout.**
+- **Forgot-password and reset-password** flows.
+- **Relationships between models**, **foreign keys**, and **aggregation pipelines** to turn related data into useful answers.
+- **Route testing** throughout.
 
 ### Two kinds of token
+
+Authentication systems often use two different tokens for two different jobs.
 
 <div class="sketch-row">
 <figure class="sketch">
@@ -1616,53 +1548,33 @@ Projects, teams and users immediately raise modelling questions:
 </figure>
 </div>
 
-Why two? A short-lived access token limits the damage if one leaks, and the refresh token saves people from logging in every few minutes. It’s also why **logging out** is more than deleting a button’s state: the app has to make sure the credentials can’t keep being used.
+An **access token** is presented with requests to protected operations, and is deliberately short-lived, so that a stolen one is only useful briefly. A **refresh token** is longer-lived and used only to obtain a new access token, so users aren’t forced to log in again every few minutes. Each token’s validity, storage, expiry, renewal and revocation are part of designing authentication — which is why the difference between them is taught explicitly.
 
-### Forgot password, safely
+### Secure logout
 
-::: flow
-1. **Ask** The user asks to reset their password and gives their email.
-2. **Check** The app looks for the account, typically without revealing whether that email exists.
-3. **Send** A one-time link that expires is emailed to that address.
-4. **Prove** Opening the link proves the person controls that inbox.
-5. **Reset** A new password is set, and the link stops working.
-:::
+Logging out sounds like pressing a button. But in a system built on tokens and sessions, the real question is what happens to the user’s credentials: can they keep being used? For a session, the server can delete it. For tokens, it takes more thought, because a valid signed token remains valid until it expires unless the system has a way to revoke it. Logout is a security operation, not a change of screen.
 
-> [!NOTE]
-> That’s the general shape of a typical flow. The project lectures show exactly how this app does it.
+### Forgot password, reset password
 
-### Why this project matters
+When users forget their passwords, they need a way back in — but the application must not let anyone who types an email address choose a new password for that account. A safe recovery flow identifies the account, establishes that the person asking controls it (typically by emailing a one-time, expiring link to the address on file), lets them set a new password, and ensures the link cannot be reused. The project implements both the forgot-password and reset-password sides of this.
 
-::: tiles The parts working together
-- **Users** registration, accounts, sign-in
-- **Projects** structure and organisation
-- **Database** models and relationships
-- **Security** tokens, permissions, safe operations
-- **Communication** email and notifications
-- **API** routes, request handling, testing
-:::
+### Why it matters
 
-::: idea
-Here we stop learning pieces, and start learning how pieces cooperate.
-:::
+All of the course’s ideas meet here: users and registration, projects and their structure, the database and its relationships, security through tokens and permissions, communication through email, and an API that ties them together and is tested throughout. We stop learning what a database, authentication or middleware *is*, and start learning how they must cooperate to create a working application that behaves correctly when real people use it.
 
-## Stop 9 · System design
+## System design
 
-After the big project, the view widens from one application to whole systems.
+After the large project, the view widens from one application to whole systems. **System design** is about how the components of a software system are organised and how they interact to achieve a goal. It is a foundational section that continues to grow as new material is added, drawing on experience from real jobs and startups.
 
-> [!JARGON] System design
-> How a system’s components are organised, and how they interact, to achieve a goal.
+### From an application to a system
 
-::: tiles The questions system design asks
-- **Components** what parts do we need?
-- **Jobs** what is each part responsible for?
-- **Talking** how do they communicate?
-- **Storage** where does data live?
-- **Growth** how do we handle more demand?
-- **Failure** what happens when a part breaks?
-:::
+A system design asks questions that individual functions and files never raise: what components are needed, what each is responsible for, how they communicate, where information is stored, how the system copes with growing demand, what happens when a component fails, how it is deployed, and how it stays maintainable.
 
-It usually starts simply: one machine runs the app and talks to the database. Then success arrives. Too many requests, an overloaded server, a database that can’t keep up, slow responses, and one failure that takes everyone down. That’s when the architecture needs rethinking.
+These questions usually arrive with success. A simple backend starts on one machine, which receives requests, runs the application and talks to the database. Then demand grows. Too many requests arrive, the server is overloaded, the database becomes a bottleneck, responses slow down, and a single failure affects everyone. At that point the architecture itself has to change.
+
+### Vertical and horizontal scaling
+
+There are two broad ways to add capacity.
 
 <div class="sketch-row">
 <figure class="sketch">
@@ -1693,6 +1605,8 @@ It usually starts simply: one machine runs the app and talks to the database. Th
 </figure>
 </div>
 
+**Vertical scaling** gives one machine more resources: more processing power, more memory, faster storage. It is simple, but one machine can only grow so far, and it remains a single point of failure. **Horizontal scaling** adds more machines, or instances, and distributes the work among them.
+
 <figure class="sketch stepper ">
 <svg viewBox="0 0 440 300" role="img" aria-label="Step-through diagram: Everything runs on one machine. As requests pile up, it slows down. Scale horizontally: run the same app on several machines. A load balancer sends each request to a machine that has room for it.">
 <g class="washes">
@@ -1717,15 +1631,18 @@ It usually starts simply: one machine runs the app and talks to the database. Th
 <figcaption>Horizontal scaling spreads the work. It also raises new questions, like where shared data should live.</figcaption>
 </figure>
 
+Horizontal scaling is powerful, but it introduces new problems: work must be distributed, often by a **load balancer**; machines may need to communicate; data may need to be shared; failures must be handled. Adding servers does not automatically solve performance problems — it changes the architecture and creates new engineering questions.
+
 > [!PREDICT]- You logged in on Server 1, which keeps your session in its own memory. Your next request lands on Server 2. What happens?
-> Server 2 has never heard of you, so you appear logged out. Horizontal scaling forces questions like where shared state should live, which is exactly the kind of trade-off system design is about.
+> Server 2 has never seen your session, so you appear logged out. Horizontal scaling forces questions like where shared state should live — exactly the trade-offs system design is about.
 
-**Architecture and patterns** are the other half: recurring solutions to recurring design problems, and the reasoning behind them. A design that’s perfect for a small app can become painful at a much larger scale, so the reasoning matters more than the diagram.
+### Architecture and patterns
 
-> [!INSTRUCTOR] Real experience, still growing
-> This section draws on experience from real jobs and startups, and the instructor keeps adding to it. Treat it as a growing body of knowledge rather than a finished chapter.
+An **architecture** is the overall organisation of a system. **Patterns** are recurring approaches to recurring design problems. A design that works perfectly for a small application can become difficult to maintain or operate at a much larger scale, so the reasoning behind each choice matters more than its name. Learning a pattern means learning what problem it addresses, what structure it introduces, its advantages and limitations, and when it actually makes sense. System design is not drawing boxes and arrows; it is making decisions about structure and understanding their consequences.
 
-## Bonus · Git
+## Git
+
+Code changes constantly: features are added, bugs appear and are fixed, ideas are tried and abandoned. Developers need to know what changed, when, by whom and why; to return to an earlier version; and to work on the same project at the same time without overwriting each other.
 
 <figure class="sketch">
 <svg viewBox="0 0 440 210" role="img" aria-label="Git keeps a snapshot of your project at every step, so you can always look back, or go back.">
@@ -1741,80 +1658,53 @@ It usually starts simply: one machine runs the app and talks to the database. Th
 <figcaption>Git keeps a snapshot of your project at every step, so you can always look back, or go back.</figcaption>
 </figure>
 
-**Git** is a version-control system: it keeps a history of your code so you can work with different versions of a project. It answers questions every developer eventually asks:
+**Git** is a **version-control system**: it records the history of a project’s files, so changes can be compared, earlier versions recovered and separate lines of work combined. It is included as a bonus section rather than a main subject, but it is one of the fundamental tools of software development.
 
-::: tiles
-- **What** changed?
-- **When** did it change?
-- **Who** changed it?
-- **Why** was it changed?
-- **Undo** can we go back?
-- **Together** how can several people work at once?
-:::
+## How the pieces fit
 
-> [!INSTRUCTOR] Honest advice
-> The instructor is candid: Git is a bonus, so don’t buy the course just for this section.
+Seen as a whole, the course is not a list of technologies. It builds understanding in layers, each resting on the one before:
 
-## How to take this course
+1. **Language foundations** — JavaScript basics, primitive values, higher-order functions.
+2. **Runtime foundations** — Node.js, its architecture, the event loop, the thread pool, the filesystem, modules, events and buffers.
+3. **Web fundamentals** — HTTP, servers, requests and responses, routing, testing endpoints.
+4. **Application development** — Express, REST APIs, middleware, modularisation, MVC, refactoring.
+5. **Data management** — SQL, PostgreSQL, the ORM, indexes, foreign keys, MongoDB, CRUD, aggregation.
+6. **Security** — authentication, authorization, sessions, JWTs, RBAC.
+7. **Integration projects** — the URL shortener and the project-management application.
+8. **Infrastructure** — Docker, networking, volumes, Compose, debugging, AWS ECR and ECS.
+9. **Systems thinking** — system design, architecture, scaling and patterns.
 
-Step back, and the course isn’t a list of technologies. It builds understanding in layers:
+Git, and material added over time, supports all of it.
 
-::: flow
-1. **Language foundations** JavaScript, primitives, higher-order functions.
-2. **Runtime foundations** Node.js, its architecture, the event loop, the thread pool, files, modules, events, buffers.
-3. **Web fundamentals** HTTP, servers, requests, responses, routing, testing endpoints.
-4. **Application development** Express, REST APIs, middleware, modules, MVC, refactoring.
-5. **Data management** SQL, PostgreSQL, the ORM, indexes, foreign keys, MongoDB, CRUD, aggregation.
-6. **Security** Authentication, authorization, sessions, JWTs, RBAC.
-7. **Integration projects** The URL shortener and the project-management app.
-8. **Infrastructure** Docker, networking, volumes, Compose, debugging, AWS.
-9. **Systems thinking** System design, architecture, scaling and patterns.
-:::
+The projects are the connective tissue. The bookstore grounds Express. The URL shortener brings several backend technologies together. The project-management application pushes towards a substantial, production-oriented system. Docker and the cloud show the environment where applications actually run, and system design asks how whole systems behave as they grow.
 
-The projects are the connective tissue. The **bookstore** grounds Express. The **URL shortener** combines technologies. The **Basecamp-style app** pushes toward production. **Docker and the cloud** show where apps actually live. **System design** looks beyond a single app.
+## What it means to become a backend engineer
 
-### Finishing a course isn’t the goal
+There is a difference between finishing a course and being able to build software. Finishing a course can mean watching every lesson, copying the code, completing the projects and recognising the vocabulary. Being able to build software means looking at a problem you have never seen and reasoning your way to a system that solves it.
 
-::: pair
-- **Finishing a course**
+That reasoning has a recognisable shape. Faced with any new system, a backend engineer asks: what is it supposed to do? What components does it need, and what is each responsible for? How does information move through it, and where is it stored? What could fail, and how should errors be handled? How is it secured? How will it change as it grows?
 
-  Watching every video, copying the code, completing the projects, recognising the words.
-- **Learning to build software**
+A backend engineer understands how information moves through a system: what happens when a request arrives, where its logic belongs, where data lives and how it is found, how to tell valid input from invalid, authenticated users from strangers, and permitted actions from forbidden ones. They know that an application never stands alone — it depends on databases, other services, operating systems, networks and infrastructure — and that the real difficulty of software is keeping it understandable as it grows.
 
-  Looking at a brand-new problem and reasoning your way to a system that solves it.
-:::
-
-These are the questions to get fluent in. Any real backend starts with them:
-
-::: tiles The engineer’s questions
-- **Purpose** what should the system do?
-- **Parts** what components does it need?
-- **Jobs** whose responsibility is what?
-- **Flow** how does information move?
-- **Storage** where does it live?
-- **Failure** what could go wrong?
-- **Errors** how are they handled?
-- **Security** how is it protected?
-- **Growth** how will it change as it grows?
-:::
-
-::: idea
-The map is drawn. From the next lecture on, we walk the road, one stop at a time.
-:::
+We begin with very small ideas: a value, a function, a request, a response, a table, a relationship, a token, a container. Each is simple on its own. Over time they connect, until an application stops looking like a mysterious collection of files and becomes a system you can understand, reason about, design, build, test and improve.
 
 ## Recap
 
-> [!PREDICT]- What are the two layers of learning in this course?
-> Layer 1 is Node.js itself, the tools. Layer 2 is software engineering, building real systems with those tools.
+> [!SUMMARY] The journey in brief
+> - A **backend** is the system behind an application: it receives requests, applies rules, manages data and returns responses.
+> - **Node.js** is where we start; **building software systems** is the real subject.
+> - JavaScript is the **language**; Node.js is the **environment** that runs it outside the browser.
+> - Node.js handles many operations at once through the **event loop**, the operating system and the **thread pool** — “single-threaded” doesn’t mean one request at a time.
+> - We learn **HTTP and servers by hand** before **Express**, so we know what the framework does for us.
+> - Data lives in **databases**: relational (PostgreSQL, with SQL, foreign keys, indexes and the Drizzle ORM) and document-based (MongoDB, with CRUD and aggregation).
+> - **Authentication** asks who you are; **authorization** asks what you may do.
+> - Two projects — a **URL shortener** and a **project-management app** — combine everything; **Docker** and **AWS** take it to the cloud; **system design** takes it to scale.
 
-> [!PREDICT]- Why build servers with the raw `http` module before Express?
-> To understand the mechanism before an abstraction hides it. Once you’ve done the chores by hand, you know exactly what a framework is doing for you.
+> [!PREDICT]- Why are web servers built with the raw `http` module before Express?
+> To understand the mechanism before an abstraction hides it. After doing the work by hand, you know exactly what the framework is doing for you.
 
-> [!PREDICT]- Authentication versus authorization, in one line each?
-> Authentication: who are you? Authorization: what are you allowed to do?
+> [!PREDICT]- What is the difference between an image and a container?
+> An image is the packaged, unchanging definition of an environment. A container is a running instance made from it — and many containers can come from one image.
 
-> [!PREDICT]- Vertical versus horizontal scaling?
-> Vertical: give one machine more power. Horizontal: add more machines and share the work between them.
-
-> [!PREDICT]- Which section should you finish before the Basecamp-style project?
-> The dedicated MongoDB aggregation pipeline section. The project uses it heavily.
+> [!PREDICT]- Vertical versus horizontal scaling, in one line each?
+> Vertical: make one machine more powerful. Horizontal: add more machines and share the work between them.
