@@ -41,7 +41,7 @@ Standard Markdown plus:
 
 ## Publishing
 
-The site lives at https://proud-of-you-baby.vercel.app. The GitHub repo is connected to Vercel, so every push to `main` rebuilds and publishes it:
+The site lives at https://arghya-study-notes.vercel.app. The GitHub repo is connected to Vercel, so every push to `main` rebuilds and publishes it:
 
 ```bash
 git add -A && git commit -m "Add notes" && git push
