@@ -282,9 +282,11 @@ async function noteView(node) {
 
   const chapter = numbered ? ` data-chapter style="--chapter:'${note.number}.'"` : '';
   let section = 0;
+  // Long chapters list only their main sections, so the contents fit on screen.
+  const tocHeadings = note.headings.length > 24 ? note.headings.filter((h) => h.level === 2) : note.headings;
   const toc = note.headings.length > 1 ? html`<aside class="toc" aria-label="On this page"><div class="toc-inner">
     <p class="toc-title">On this page</p>
-    <ol>${note.headings.map((h) => {
+    <ol>${tocHeadings.map((h) => {
       const num = h.level === 2 && numbered ? `<span class="toc-num">${note.number}.${++section}</span>` : '';
       return `<li class="${h.level === 3 ? 'toc-sub' : ''}"><a href="#${esc(h.id)}" data-id="${esc(h.id)}">${num}<span>${esc(h.text)}</span></a></li>`;
     }).join('')}</ol>
@@ -338,6 +340,7 @@ async function render({ keepScroll = false } = {}) {
   const el = $('#view');
   el.innerHTML = view.html;
   decorateHeadings(el);
+  enhance(el);
   if (!keepScroll) {
     el.classList.remove('view-enter');
     void el.offsetWidth;
@@ -533,11 +536,17 @@ async function openTutor(option, event) {
 
 function cleanText(node) {
   const copy = node.cloneNode(true);
-  copy.querySelectorAll('.ask, iframe, .code-head, .result, .katex-mathml, .sr-only').forEach((n) => n.remove());
+  copy.querySelectorAll('.ask, iframe, .code-head, .result, .katex-mathml, .sr-only, [data-ui]').forEach((n) => n.remove());
   return copy.textContent.replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
 }
 
 function blockText(el) {
+  if (el.matches('.stepper')) return 'Diagram, step by step:\n' + $$('.stepper-steps > li', el).map((li, i) => `${i + 1}. ${cleanText(li)}`).join('\n');
+  if (el.matches('.explore')) return 'Picture with labelled parts:\n' + $$('.explore-card:not(.explore-hint)', el).map((c) => cleanText(c)).join('\n');
+  if (el.matches('.sketch, .sketch-row')) {
+    const caption = $$('figcaption', el).map(cleanText).join(' ');
+    return caption ? 'Illustration: ' + caption : '';
+  }
   if (el.matches('.example, .code')) return 'Example code:\n' + ($('code', el)?.textContent.trim() || '');
   if (el.matches('.diagram')) {
     const label = [$('svg[aria-label]', el)?.getAttribute('aria-label'), $('figcaption', el)?.textContent].filter(Boolean).join(' ');
@@ -617,6 +626,301 @@ function tutorPrompt(ask) {
     '"""',
   ].join('\n');
   return { topic, text };
+}
+
+/* ───────── Interactive lesson pieces ─────────
+   Built on top of the rendered note. Without this script each piece
+   still reads as a plain list, picture or set of cards. */
+
+function enhance(view) {
+  $$('.box-tabs', view).forEach(setupTabs);
+  $$('.box-sort', view).forEach(setupSort);
+  $$('.box-terms', view).forEach(setupTerms);
+  $$('.stepper', view).forEach(setupStepper);
+  $$('.explore', view).forEach(setupExplore);
+}
+
+function ui(tag, cls, inner = '') {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  el.dataset.ui = '';
+  el.innerHTML = inner;
+  if (tag === 'button') el.type = 'button';
+  return el;
+}
+
+// Pull the leading **label** out of a list item and return its HTML.
+function takeLabel(li) {
+  const strong = li.querySelector(':scope > strong, :scope > p:first-child > strong');
+  if (!strong) return '';
+  const label = strong.innerHTML.trim();
+  const parent = strong.parentElement;
+  strong.remove();
+  if (parent !== li && !parent.textContent.trim()) parent.remove();
+  const first = (parent === li ? li : parent).firstChild;
+  if (first?.nodeType === Node.TEXT_NODE) first.textContent = first.textContent.replace(/^[\s:–—-]+/, '');
+  return label;
+}
+
+function setupTabs(box) {
+  const list = $(':scope > ul', box);
+  if (!list || box.classList.contains('is-ready')) return;
+  const panels = $$(':scope > li', list);
+  const id = 'tabs-' + Math.random().toString(36).slice(2, 8);
+  const bar = ui('div', 'tabs-bar');
+  bar.setAttribute('role', 'tablist');
+  const buttons = panels.map((li, i) => {
+    const b = ui('button', 'tab', takeLabel(li) || `Option ${i + 1}`);
+    b.id = `${id}-t${i}`;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', `${id}-p${i}`);
+    li.id = `${id}-p${i}`;
+    li.setAttribute('role', 'tabpanel');
+    li.setAttribute('aria-labelledby', b.id);
+    b.addEventListener('click', () => select(i));
+    b.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') select((i + 1) % panels.length, true);
+      if (event.key === 'ArrowLeft') select((i - 1 + panels.length) % panels.length, true);
+    });
+    bar.append(b);
+    return b;
+  });
+  function select(i, focus) {
+    buttons.forEach((b, k) => {
+      b.setAttribute('aria-selected', k === i);
+      b.tabIndex = k === i ? 0 : -1;
+    });
+    panels.forEach((p, k) => { p.hidden = k !== i; });
+    if (focus) buttons[i].focus();
+    $$('.result-frame', panels[i]).forEach(fitFrame);
+  }
+  list.before(bar);
+  box.classList.add('is-ready');
+  select(0);
+}
+
+function setupSort(box) {
+  const list = $(':scope > ul', box);
+  const items = list ? $$(':scope > li', list) : [];
+  if (items.length < 2 || box.classList.contains('is-ready')) return;
+  const bins = $$('strong', items[0]).map((s) => s.textContent.trim());
+  const cards = items.slice(1).map((li) => {
+    const [question, ...rest] = li.innerHTML.split('→');
+    const tail = rest.join('→');
+    const colon = tail.indexOf(':');
+    return {
+      question: question.trim(),
+      answer: (colon < 0 ? tail : tail.slice(0, colon)).replace(/<[^>]+>/g, '').trim(),
+      why: colon < 0 ? '' : tail.slice(colon + 1).trim().replace(/^[a-z]/, (c) => c.toUpperCase()),
+    };
+  });
+  list.hidden = true;
+  box.classList.add('is-ready');
+  const game = ui('div', 'sort-game', `
+    <p class="sort-progress"></p>
+    <div class="sort-card"></div>
+    <div class="sort-bins"></div>
+    <p class="sort-feedback" aria-live="polite"></p>
+    <div class="sort-actions"></div>`);
+  box.append(game);
+  const [progress, card, binsRow, feedback, actions] = game.children;
+  const binButtons = bins.map((name) => {
+    const b = ui('button', 'sort-bin', name);
+    b.addEventListener('click', () => choose(name, b));
+    binsRow.append(b);
+    return b;
+  });
+  let at = 0;
+  let score = 0;
+  function show() {
+    if (at >= cards.length) return finish();
+    progress.textContent = `${at + 1} of ${cards.length}`;
+    card.innerHTML = `<p>${cards[at].question}</p>`;
+    card.classList.remove('is-in');
+    void card.offsetWidth;
+    card.classList.add('is-in');
+    binsRow.hidden = false;
+    binButtons.forEach((b) => { b.disabled = false; b.className = 'sort-bin'; });
+    feedback.innerHTML = '';
+    actions.innerHTML = '';
+  }
+  function choose(name, button) {
+    const c = cards[at];
+    const right = name === c.answer;
+    if (right) score += 1;
+    binButtons.forEach((b) => {
+      b.disabled = true;
+      if (b.textContent === c.answer) b.classList.add('is-right');
+    });
+    if (!right) button.classList.add('is-wrong');
+    feedback.innerHTML = `<strong>${right ? 'Right.' : `Not quite: it’s ${esc(c.answer)}.`}</strong> ${c.why}`;
+    const next = ui('button', 'sort-next', at === cards.length - 1 ? 'See my score' : 'Next');
+    next.addEventListener('click', () => { at += 1; show(); });
+    actions.append(next);
+    next.focus({ preventScroll: true });
+  }
+  function finish() {
+    progress.textContent = 'Done';
+    const perfect = score === cards.length;
+    card.innerHTML = `<p class="sort-score">${score} of ${cards.length}</p><p>${perfect ? 'Every one. You’ve got this distinction for good.' : 'Have another go: the second round always sticks better.'}</p>`;
+    binsRow.hidden = true;
+    feedback.innerHTML = '';
+    actions.innerHTML = '';
+    const again = ui('button', 'sort-next', 'Play again');
+    again.addEventListener('click', () => { at = 0; score = 0; show(); });
+    actions.append(again);
+  }
+  show();
+}
+
+function setupTerms(box) {
+  if (box.classList.contains('is-ready')) return;
+  box.classList.add('is-ready');
+  for (const li of $$(':scope > ul > li', box)) {
+    const term = takeLabel(li);
+    const def = document.createElement('span');
+    def.className = 'term-def';
+    def.append(...li.childNodes);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'term';
+    button.setAttribute('aria-expanded', 'false');
+    button.innerHTML = `<span class="term-face term-front" aria-hidden="false"><span class="term-word">${term}</span><span class="term-hint">Tap to reveal</span></span><span class="term-face term-back" aria-hidden="true"><span class="term-word">${term}</span></span>`;
+    $('.term-back', button).append(def);
+    button.addEventListener('click', () => {
+      const on = button.classList.toggle('is-flipped');
+      button.setAttribute('aria-expanded', on);
+      $('.term-front', button).setAttribute('aria-hidden', on);
+      $('.term-back', button).setAttribute('aria-hidden', !on);
+    });
+    li.append(button);
+  }
+}
+
+function setupStepper(fig) {
+  const list = $(':scope > .stepper-steps', fig);
+  const steps = list ? $$(':scope > li', list) : [];
+  if (!steps.length || fig.classList.contains('is-ready')) return;
+  fig.classList.add('is-ready');
+  const n = steps.length;
+  const parts = $$('[data-step], [data-only]', fig);
+  const bar = ui('div', 'stepper-bar', `
+    <button class="stepper-btn" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+    <span class="stepper-dots"></span>
+    <button class="stepper-btn" type="button" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg></button>
+    <button class="stepper-play" type="button">Play</button>`);
+  list.before(bar);
+  const [prev, dotsRow, next, play] = bar.children;
+  const dots = steps.map((_, i) => {
+    const d = document.createElement('button');
+    d.type = 'button';
+    d.className = 'stepper-dot';
+    d.setAttribute('aria-label', `Step ${i + 1}`);
+    d.addEventListener('click', () => { stop(); go(i + 1); });
+    dotsRow.append(d);
+    return d;
+  });
+  let at = 1;
+  let timer = null;
+  function go(k) {
+    at = Math.max(1, Math.min(n, k));
+    for (const el of parts) {
+      if (el.dataset.only) {
+        const on = el.dataset.only.split(',').map(Number).includes(at);
+        el.classList.toggle('is-gone', !on);
+        el.classList.toggle('is-now', on);
+      } else {
+        const s = Number(el.dataset.step);
+        el.classList.toggle('is-future', s > at);
+        el.classList.toggle('is-now', s === at);
+      }
+    }
+    steps.forEach((li, i) => { li.hidden = i !== at - 1; });
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === at - 1 ? 'step' : 'false'));
+    prev.disabled = at === 1;
+    next.disabled = at === n;
+    play.textContent = timer ? 'Pause' : at === n ? 'Replay' : 'Play';
+  }
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = at === n ? 'Replay' : 'Play';
+  }
+  play.addEventListener('click', () => {
+    if (timer) return stop();
+    if (at === n) go(1);
+    timer = setInterval(() => {
+      if (!fig.isConnected || at >= n) return stop();
+      go(at + 1);
+      if (at >= n) stop();
+    }, 2300);
+    play.textContent = 'Pause';
+  });
+  prev.addEventListener('click', () => { stop(); go(at - 1); });
+  next.addEventListener('click', () => { stop(); go(at + 1); });
+  $('svg', fig)?.addEventListener('click', () => { stop(); go(at < n ? at + 1 : 1); });
+  go(1);
+}
+
+function setupExplore(fig) {
+  const dock = $('.explore-dock', fig);
+  const cards = dock ? $$('.explore-card', dock) : [];
+  if (!cards.length || fig.classList.contains('is-ready')) return;
+  fig.classList.add('is-ready');
+  const keys = cards.map((c) => c.dataset.card);
+  const chips = ui('div', 'explore-chips');
+  const chipButtons = cards.map((c, i) => {
+    const b = ui('button', 'explore-chip', esc(c.dataset.chip || $('.explore-title', c)?.textContent || `Part ${i + 1}`));
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => select(c.dataset.card));
+    chips.append(b);
+    return b;
+  });
+  dock.before(chips);
+  const hint = ui('div', 'explore-card explore-hint', `<p>${esc(fig.dataset.hint || 'Tap a numbered pin, or a name above, to look closer.')}</p>`);
+  const nav = ui('div', 'explore-nav', `<button type="button" class="explore-step">Previous</button><span></span><button type="button" class="explore-step">Next</button>`);
+  dock.prepend(hint);
+  dock.append(nav);
+  const [back, count, fwd] = nav.children;
+  let current = null;
+  for (const el of $$('[data-hot]', fig)) {
+    const key = el.dataset.hot;
+    const card = cards[keys.indexOf(key)];
+    if (el.classList.contains('pin')) {
+      el.setAttribute('tabindex', '0');
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', $('.explore-title', card)?.textContent.trim() || key);
+      el.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); select(key); }
+      });
+    }
+    el.addEventListener('click', (event) => { event.stopPropagation(); select(key); });
+    el.addEventListener('pointerenter', () => mark(key, 'is-hover', true));
+    el.addEventListener('pointerleave', () => mark(key, 'is-hover', false));
+  }
+  function mark(key, cls, on) {
+    $$(`[data-hot="${CSS.escape(key)}"]`, fig).forEach((el) => el.classList.toggle(cls, on));
+  }
+  function select(key) {
+    current = key;
+    const i = keys.indexOf(key);
+    cards.forEach((c, k) => { c.hidden = k !== i; });
+    hint.hidden = true;
+    nav.hidden = false;
+    count.textContent = `${i + 1} of ${keys.length}`;
+    back.disabled = i === 0;
+    fwd.disabled = i === keys.length - 1;
+    chipButtons.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    keys.forEach((k) => mark(k, 'is-active', k === key));
+    const card = cards[i];
+    card.classList.remove('is-in');
+    void card.offsetWidth;
+    card.classList.add('is-in');
+  }
+  back.addEventListener('click', () => select(keys[Math.max(0, keys.indexOf(current) - 1)]));
+  fwd.addEventListener('click', () => select(keys[Math.min(keys.length - 1, keys.indexOf(current) + 1)]));
+  cards.forEach((c) => { c.hidden = true; });
+  nav.hidden = true;
 }
 
 /* ───────── Full screen ─────────
