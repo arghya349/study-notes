@@ -204,13 +204,13 @@ function toggleSidebar(force) {
 
 /* ───────── Views ───────── */
 
-function coverFigure(src) {
-  return src ? html`<figure class="cover" aria-hidden="true"><div class="cover-frame"><img src="${esc(src)}" alt="" decoding="async"></div></figure>` : '';
+function coverFigure(src, focus) {
+  return src ? html`<figure class="cover" aria-hidden="true"${focus ? ` style="--focus:${esc(focus)}"` : ''}><div class="cover-frame"><img src="${esc(src)}" alt="" decoding="async"></div></figure>` : '';
 }
 
 function folderCard(folder) {
   const sheets = notesIn(folder).slice(0, 3).reverse();
-  const skin = folder.cover ? ` has-cover" style="--cover:url('${esc(encodeURI(folder.cover))}')` : '';
+  const skin = folder.cover ? ` has-cover" style="--cover:url('${esc(folder.cover)}')${folder.coverFocus ? `;--focus:${esc(folder.coverFocus)}` : ''}` : '';
   return html`<li><a class="folder${skin}" href="${esc(folder.url)}" data-link>
     <span class="folder-tab" aria-hidden="true"></span>
     <span class="folder-back" aria-hidden="true"></span>
@@ -268,7 +268,7 @@ function folderView(folder) {
   }
   return {
     title: folder.name,
-    html: html`<div class="page">${coverFigure(folder.cover)}<header class="page-head"><h1 class="page-title">${esc(folder.name)}</h1><p class="page-sub">${sub}</p>${folder.count ? `<div class="page-actions">${askControl('folder', 'is-page')}</div>` : ''}</header>${body.join('')}</div>`,
+    html: html`<div class="page">${coverFigure(folder.cover, folder.coverFocus)}<header class="page-head"><h1 class="page-title">${esc(folder.name)}</h1><p class="page-sub">${sub}</p>${folder.count ? `<div class="page-actions">${askControl('folder', 'is-page')}</div>` : ''}</header>${body.join('')}</div>`,
   };
 }
 
@@ -300,7 +300,7 @@ async function noteView(node) {
   return {
     title: note.title,
     html: html`<div class="note-layout">
-      ${coverFigure(note.cover)}
+      ${coverFigure(note.cover, note.coverFocus)}
       <article class="note">
         <header class="page-head"><h1 class="page-title">${esc(note.title)}</h1><p class="note-meta">${meta.join('')}</p><div class="page-actions">${askControl('note', 'is-page')}</div></header>
         <div class="prose"${chapter}>${note.html}</div>

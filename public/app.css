@@ -407,7 +407,7 @@ kbd { font-family: var(--sans); }
 .folder.has-cover .folder-tab,
 .folder.has-cover .folder-back { background: #0E4964 var(--cover) no-repeat; background-size: cover; }
 .folder.has-cover .folder-tab { background-position: left top; }
-.folder.has-cover .folder-back { background-position: center 74%; box-shadow: 0 1px 0 var(--rule), 0 18px 34px -22px rgba(8, 40, 60, .55); }
+.folder.has-cover .folder-back { background-position: var(--focus, center 74%); box-shadow: 0 1px 0 var(--rule), 0 18px 34px -22px rgba(8, 40, 60, .55); }
 .folder.has-cover .sheet { bottom: 46%; }
 .folder.has-cover .folder-front {
   background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, .06)), rgba(8, 36, 52, .2);
@@ -433,7 +433,7 @@ kbd { font-family: var(--sans); }
   box-shadow: 0 0 0 1px var(--rule), 0 28px 60px -36px rgba(8, 40, 60, .6);
   animation: cover-in .9s var(--ease) both;
 }
-.cover-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 74%; }
+.cover-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, center 74%); }
 .cover-frame::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   border-radius: inherit;
